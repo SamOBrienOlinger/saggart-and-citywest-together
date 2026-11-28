@@ -127,6 +127,54 @@ body[data-page="about"] #main .echo-coverage-link > span:not(.sr-only) {
 body[data-page="about"] #main .echo-coverage-link > .sr-only {
   padding: 0;
 }
+body[data-page="about"] #main .community-event {
+  --event-accent: #177e79;
+  --event-border: #c8ded5;
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--event-border);
+  border-inline-start: .3rem solid var(--event-accent);
+  border-radius: 1rem;
+  background: #edf7f2;
+}
+body[data-page="about"] #main .community-event--rhythm {
+  --event-accent: #b9522c;
+  --event-border: #e8d5c2;
+  background: #fff6ec;
+}
+body[data-page="about"] #main .community-event + .community-event {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+body[data-page="about"] #main .community-event-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--event-border);
+}
+body[data-page="about"] #main .community-event-header h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem);
+  line-height: 1.3;
+}
+body[data-page="about"] #main .community-event-date {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+body[data-page="about"] #main .community-event .about-media-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+@media (max-width: 600px) {
+  body[data-page="about"] #main .community-event {
+    padding: .85rem;
+  }
+}
 body[data-page="about"] #main .community-activities-action {
   margin-top: 1.5rem;
   text-align: center;
@@ -164,6 +212,8 @@ body[data-page="about"] #main .source-list a {
 }
 @media (forced-colors: active) {
   body[data-page="about"] #main .about-mission,
+  body[data-page="about"] #main .community-event,
+  body[data-page="about"] #main .community-event-header,
   body[data-page="about"] #main .principle-grid > section,
   body[data-page="about"] #main .source-list li {
     border-color: CanvasText;
@@ -305,20 +355,40 @@ body[data-page="about"] #main .about-content .source-list a {
 </section>
 <section class="about-section" aria-labelledby="community-in-action">
 <h2 id="community-in-action">Community in action</h2>
-<div class="about-media-row">
-  <a class="echo-coverage-link echo-coverage-link--rhythm" href="https://www.echo.ie/saggart-to-host-free-rhythm-festival/" aria-label="Read the article in The Echo about A World of Rhythm (opens in a new tab)" target="_blank" rel="noopener noreferrer">
-    <img src="assets/images/world-of-rhythm-poster.jpg" width="1080" height="1350" alt="A World of Rhythm poster: a free family event at Saggart Community Schoolhouse, Saturday 28 November, 1.30–3.30 pm" loading="lazy" decoding="async">
-    <span>Read the article in The Echo</span>
-    <span class="sr-only"> (opens in a new tab)</span>
-  </a>
-  <div class="about-copy">
-    <h3>A World of Rhythm</h3>
-    <p>A free family celebration of dance, music and culture at Saggart Community Schoolhouse on <time datetime="2026-11-28">Saturday 28 November 2026</time>, from 1.30–3.30 pm.</p>
-    <p>The programme brings together hip hop and street dance, Indian dance, West African music and Irish folk music.</p>
+<section class="community-event community-event--rhythm" aria-labelledby="world-of-rhythm">
+  <header class="community-event-header">
+    <h3 id="world-of-rhythm">A World of Rhythm</h3>
+    <p class="community-event-date"><time datetime="2026-11-28">28 November 2026</time></p>
+  </header>
+  <div class="about-media-row">
+    <a class="echo-coverage-link echo-coverage-link--rhythm" href="https://www.echo.ie/saggart-to-host-free-rhythm-festival/" aria-label="Read the article in The Echo.ie about A World of Rhythm (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/world-of-rhythm-poster.jpg" width="1080" height="1350" alt="A World of Rhythm poster: a free family event at Saggart Community Schoolhouse, Saturday 28 November, 1.30–3.30 pm" loading="lazy" decoding="async">
+      <span>Read the article in The Echo.ie</span>
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <div class="about-copy">
+      <p>A free family celebration of dance, music and culture at Saggart Community Schoolhouse on Saturday 28 November 2026, from 1.30–3.30 pm.</p>
+      <p>The programme brings together hip hop and street dance, Indian dance, West African music and Irish folk music.</p>
+    </div>
   </div>
-</div>
-<div class="about-media-row"><a class="echo-coverage-link" href="https://www.echo.ie/potluck-event-gave-over-135-a-chance-to-taste-dishes-from-eclectic-cuisine-mix/" aria-label="Read The Echo’s coverage of the Saggart and Citywest Together community potluck" target="_blank" rel="noopener noreferrer"><img src="assets/images/echo-potluck-coverage-640.webp" srcset="assets/images/echo-potluck-coverage-640.webp 640w, assets/images/echo-potluck-coverage-1125.webp 1125w" sizes="(max-width: 600px) calc(100vw - 2rem), 32rem" width="1125" height="1622" alt="Screenshot of The Echo article about the Saggart and Citywest Together community potluck" loading="lazy"><span>Read The Echo’s coverage of the community potluck</span><span class="sr-only"> (opens in a new tab)</span></a><div class="about-copy"><p>In August 2026, Saggart &amp; Citywest Together brought more than 135 people together for a community potluck at Saggart Schoolhouse Community Centre. local residents shared food from a wide range of cultures, supported by collaboration with South Dublin Volunteer Centre, Saggart Tidy Towns, Saggart Schoolhouse Community Centre, South Dublin County Council and South Dublin County Partnership.</p>
-<p class="community-activities-action"><a class="button community-activities-button" href="contact.html#contact-details">Contact us about community activities.</a></p></div></div>
+</section>
+<section class="community-event community-event--potluck" aria-labelledby="community-potluck">
+  <header class="community-event-header">
+    <h3 id="community-potluck">Community potluck</h3>
+    <p class="community-event-date"><time datetime="2026-08">August 2026</time></p>
+  </header>
+  <div class="about-media-row">
+    <a class="echo-coverage-link" href="https://www.echo.ie/potluck-event-gave-over-135-a-chance-to-taste-dishes-from-eclectic-cuisine-mix/" aria-label="Read The Echo’s coverage of the Saggart and Citywest Together community potluck" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/echo-potluck-coverage-640.webp" srcset="assets/images/echo-potluck-coverage-640.webp 640w, assets/images/echo-potluck-coverage-1125.webp 1125w" sizes="(max-width: 600px) calc(100vw - 2rem), 32rem" width="1125" height="1622" alt="Screenshot of The Echo article about the Saggart and Citywest Together community potluck" loading="lazy">
+      <span>Read The Echo’s coverage of the community potluck</span>
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <div class="about-copy">
+      <p>In August 2026, Saggart &amp; Citywest Together brought more than 135 people together for a community potluck at Saggart Schoolhouse Community Centre. local residents shared food from a wide range of cultures, supported by collaboration with South Dublin Volunteer Centre, Saggart Tidy Towns, Saggart Schoolhouse Community Centre, South Dublin County Council and South Dublin County Partnership.</p>
+    </div>
+  </div>
+</section>
+<p class="community-activities-action"><a class="button community-activities-button" href="contact.html#contact-details">Contact us about community activities.</a></p>
 </section>
 <section class="about-section" aria-labelledby="area-changed">
 <h2 id="area-changed">How the area has changed</h2><p>From the early community around Teach Sacra, through farming, the Swift Brook Paper Mill and the Blessington steam tram, Saggart has always been connected to wider change. Citywest, the N7 and the Luas brought another period of rapid growth. Today, people with deep local roots and people who have made their home here more recently (whether from elsewhere in Ireland or from other countries) share the area.</p><p>Understanding this history helps us discuss change in a grounded, respectful way and work together for a safe, welcoming and vibrant community.</p>
