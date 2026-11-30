@@ -63,7 +63,7 @@ A learning section contains cards, each with a key into the source directory. Th
 
 ### Local-knowledge quiz
 
-Each run draws ten approved questions without repetition and shuffles their options. Every question carries its own source title and URL. The browser saves the highest score across runs. [Question bank](assets/data/questions.js) · [Quiz engine](assets/js/quiz-engine.js) · [Quiz state and storage](assets/js/quiz.js)
+Each run draws ten approved questions without repetition and shuffles their options. Every question carries its own source title and URL. By default, you can play again and see your best score until you reload the quiz page. To keep your best score for another visit, turn on **Remember my quiz score on this device** in Cookie settings. Only this browser saves the score; the site does not receive it. [Question bank](assets/data/questions.js) · [Quiz engine](assets/js/quiz-engine.js) · [Quiz state and storage](assets/js/quiz.js)
 
 [![A quiz run draws from approved questions. Each question has answer options and an index that marks the correct one.](docs/diagrams/local-knowledge-quiz-data.svg)](docs/diagrams/local-knowledge-quiz-data.svg)
 
