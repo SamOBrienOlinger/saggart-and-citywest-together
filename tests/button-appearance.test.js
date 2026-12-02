@@ -29,7 +29,7 @@ function inspect({ scale = 1, credit = true, override = {} } = {}) {
     ...override,
   };
   const element = {
-    textContent: credit ? 'Sam Tim Solutions ©2026' : 'Ordinary action',
+    textContent: credit ? 'Social Fabric Software ©2026' : 'Ordinary action',
     getAttribute: () => null,
     getClientRects: () => [{}],
     matches: selector => credit && selector === creditSelector,

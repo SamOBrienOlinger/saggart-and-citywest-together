@@ -124,7 +124,7 @@ Review [.github/workflows/pages.yml](.github/workflows/pages.yml) before changin
 
 ## Credits and reuse
 
-Website development by Sam O'Brien-Olinger / Sam Tim Solutions for Saggart & Citywest Together.
+Website development by Sam O'Brien-Olinger / Social Fabric Software for Saggart & Citywest Together.
 
 Local and civic content draws on South Dublin County Council, the Placenames Database of Ireland, CSO Census 2022 and other named public sources. The [About page source register](about.html#sources) records the exact references.
 
