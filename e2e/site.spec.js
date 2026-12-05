@@ -166,21 +166,21 @@ test('all carousel media, wrap-around, keyboard and full-image dialog work', asy
   await page.goto('/');
   const thumbs = page.locator('.carousel-thumb');
   const slides = page.locator('.community-slide');
-  await expect(thumbs).toHaveCount(31);
-  for (let index = 0; index < 31; index++) {
+  await expect(thumbs).toHaveCount(32);
+  for (let index = 0; index < 32; index++) {
     await activate(thumbs.nth(index), hasTouch);
     await expect(page.locator('[data-current]')).toHaveText(String(index + 1));
     await expect(page.locator('.carousel-thumb[aria-current="true"]')).toHaveCount(1);
     await expect(slides.nth(index)).toHaveAttribute('aria-hidden', 'false');
-    await expect.poll(() => slides.nth(index).locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect.poll(() => slides.nth(index).locator('img').first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   }
-  await activate(page.getByRole('button', { name: 'Next image', exact: true }), hasTouch);
+  await activate(page.getByRole('button', { name: 'Next item', exact: true }), hasTouch);
   await expect(page.locator('[data-current]')).toHaveText('1');
-  await activate(page.getByRole('button', { name: 'Previous image', exact: true }), hasTouch);
-  await expect(page.locator('[data-current]')).toHaveText('31');
-  await page.getByRole('button', { name: 'Next image', exact: true }).press('Home');
+  await activate(page.getByRole('button', { name: 'Previous item', exact: true }), hasTouch);
+  await expect(page.locator('[data-current]')).toHaveText('32');
+  await page.getByRole('button', { name: 'Next item', exact: true }).press('Home');
   await expect(page.locator('[data-current]')).toHaveText('1');
-  await page.getByRole('button', { name: 'Next image', exact: true }).press('ArrowRight');
+  await page.getByRole('button', { name: 'Next item', exact: true }).press('ArrowRight');
   await expect(page.locator('[data-current]')).toHaveText('2');
   const opener = slides.nth(1).getByRole('button');
   await activate(opener, hasTouch);
@@ -333,13 +333,13 @@ test('enlarged text, reduced motion and RTL carousel remain usable', async ({ pa
   }
   await page.goto('/');
   await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
-  const next = page.getByRole('button', { name: 'Next image', exact: true });
+  const next = page.getByRole('button', { name: 'Next item', exact: true });
   await next.press('ArrowLeft');
   await expect(page.locator('[data-current]')).toHaveText('2');
   await next.press('ArrowRight');
   await expect(page.locator('[data-current]')).toHaveText('1');
   await next.press('End');
-  await expect(page.locator('[data-current]')).toHaveText('31');
+  await expect(page.locator('[data-current]')).toHaveText('32');
   await fitsViewport(page);
 });
 

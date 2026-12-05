@@ -6,11 +6,14 @@ if (carousel) {
   const thumbs = [...carousel.querySelectorAll('[data-slide]')];
   const thumbnailRail = carousel.querySelector('.carousel-thumbnails');
   const count = carousel.querySelector('[data-current]');
+  const total = carousel.querySelector('[data-total]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dialog = document.querySelector('.image-dialog');
   let current = 0;
   let scrollFrame;
   let opener;
+
+  if (total) total.textContent = String(slides.length);
 
   const update = index => {
     current = Math.max(0, Math.min(slides.length - 1, index));
@@ -18,7 +21,9 @@ if (carousel) {
     slides.forEach((slide, i) => {
       slide.setAttribute('aria-hidden', String(i !== current));
       slide.inert = i !== current;
-      slide.querySelector('button').tabIndex = i === current ? 0 : -1;
+      slide.querySelectorAll('button, a[href]').forEach(control => {
+        control.tabIndex = i === current ? 0 : -1;
+      });
     });
     thumbs.forEach((thumb, i) => {
       if (i === current) thumb.setAttribute('aria-current', 'true');
@@ -82,6 +87,45 @@ if (carousel) {
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     }});
     dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
+  }
+
+  const reelDialog = document.querySelector('.reel-dialog');
+  const reelOpener = carousel.querySelector('[data-open-reel]');
+  if (reelOpener && reelDialog && typeof reelDialog.showModal === 'function') {
+    const player = reelDialog.querySelector('#reel-player');
+    const loadButton = reelDialog.querySelector('.reel-load');
+    const status = reelDialog.querySelector('.reel-status');
+    reelOpener.hidden = false;
+    reelOpener.addEventListener('click', () => reelDialog.showModal());
+    loadButton.addEventListener('click', () => {
+      if (player.querySelector('iframe')) return;
+      const frame = document.createElement('iframe');
+      frame.title = 'A World of Rhythm — Instagram reel';
+      frame.src = 'https://www.instagram.com/reel/DgikzgUNnkd/embed/';
+      frame.allow = 'fullscreen; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      status.textContent = 'If the reel does not appear, open it on Instagram using the link below.';
+      player.hidden = false;
+      player.replaceChildren(frame);
+      loadButton.hidden = true;
+      // Keep Escape and the close action available before entering the external player.
+      reelDialog.querySelector('.reel-close').focus({preventScroll: true});
+    });
+    reelDialog.querySelector('.reel-close').addEventListener('click', () => reelDialog.close());
+    reelDialog.addEventListener('click', event => {
+      if (event.target !== reelDialog) return;
+      const box = reelDialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) reelDialog.close();
+    });
+    reelDialog.addEventListener('close', () => {
+      // Remove the entire player so hidden video/audio and third-party requests stop.
+      player.replaceChildren();
+      player.hidden = true;
+      loadButton.hidden = false;
+      status.textContent = '';
+      reelOpener.focus({preventScroll: true});
+    });
   }
   carousel.querySelector('.carousel-controls').hidden = false;
   thumbnailRail.hidden = false;

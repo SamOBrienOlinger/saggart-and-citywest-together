@@ -146,21 +146,26 @@ try {
   await driver.wait(() => driver.executeScript('return !document.querySelector(".history-dialog").open'), 10000, 'History dialog closes after native click');
   findings.push({ check: 'History gallery, saved photo links and full-image view', result: 'passed' });
   await open();
-  const imageCount = (await driver.findElements(By.css(".community-slide"))).length;
-  for (let index = 0; index < imageCount; index++) {
+  const itemCount = (await driver.findElements(By.css('.community-slide'))).length;
+  const imageCount = (await driver.findElements(By.css('.community-slide [data-image-index]'))).length;
+  assert.equal(itemCount, 32);
+  assert.equal(imageCount, 31);
+  for (let index = 0; index < itemCount; index++) {
     await click(`[data-slide="${index}"]`);
     await countIs(index + 1);
-    await driver.wait(() => driver.executeScript('const i = document.querySelectorAll(".community-slide img")[arguments[0]]; return i.complete && i.naturalWidth > 0', index), 10000);
+    await driver.wait(() => driver.executeScript('const i = document.querySelectorAll(".community-slide")[arguments[0]].querySelector("img"); return i.complete && i.naturalWidth > 0', index), 10000);
   }
   await click('[data-next]');
   await countIs(1);
   await click('[data-previous]');
+  await countIs(itemCount);
+  await click(`[data-slide="${imageCount - 1}"]`);
   await countIs(imageCount);
   await click(`[data-image-index="${imageCount - 1}"]`);
   await visible('.image-dialog');
   await click('.dialog-close');
   await driver.wait(() => driver.executeScript('return !document.querySelector(".image-dialog").open'), 10000);
-  findings.push({ check: 'All community images, wrap-around and full-image dialog', result: 'passed' });
+  findings.push({ check: 'All community images and reel cover, wrap-around and full-image dialog', result: 'passed' });
   await open('contact.html');
   assert.equal(await driver.findElement(By.linkText('Email the community')).getAttribute('href'), 'mailto:saggartcitywesttogether@gmail.com');
   assert.equal((await driver.findElements(By.css('form'))).length, 0);

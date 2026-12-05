@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs';
 
 const originals = JSON.parse(readFileSync(new URL('../tests/fixtures/community-gallery.json', import.meta.url), 'utf8')).images;
 
-test('gallery preserves the approved 31-image order and framing', async ({ page }) => {
+test('gallery preserves the approved 31-image order and framing before the reel', async ({ page }) => {
   await page.goto('/');
-  const slides = page.locator('.community-slide');
-  const thumbnails = page.locator('.carousel-thumb img');
+  const slides = page.locator('.community-slide:not(.community-reel)');
+  const thumbnails = page.locator('.carousel-thumb:not(.carousel-thumb--reel) img');
+  await expect(page.locator('.community-slide')).toHaveCount(originals.length + 1);
+  await expect(page.locator('.carousel-thumb')).toHaveCount(originals.length + 1);
   await expect(slides).toHaveCount(originals.length);
   await expect(thumbnails).toHaveCount(originals.length);
   await expect(page.locator('.event-archive')).toHaveCount(0);
