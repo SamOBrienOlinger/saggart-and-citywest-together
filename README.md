@@ -138,6 +138,8 @@ Other gallery items retain their individual source links. These acknowledgements
 
 On 4 November 2026, three supplied photographs were added as images 29–31 in the homepage community carousel: a group photo in the council chamber (`IMG_1724.jpeg`), a panoramic view of the gathering (`IMG_1722.jpeg`) and a group holding certificates (`IMG_1723.jpeg`). The local WebP copies retain the original dimensions and full framing. They use the existing thumbnails and full-image viewer, with descriptive alternative text and no added image captions.
 
+On 5 December 2026, [A World of Rhythm on Instagram](https://www.instagram.com/reel/DgikzgUNnkd/) was added as carousel item 32, after the 31 photographs. The cover image is hosted locally. “Watch reel” opens an accessible viewer; Instagram is contacted only after the visitor chooses “Load Instagram reel”. Closing the viewer removes the player. A direct Instagram link remains available when JavaScript or the embed is unavailable. The [privacy notice](privacy.html#instagram-reel) explains this optional viewing choice.
+
 Design decisions, original feature notes, historical testing evidence and detailed acknowledgements remain available in the preserved project record:
 
 - [README.md · original project record](https://github.com/SamOBrienOlinger/saggart-and-citywest-together/blob/75a78455c6315b4a32c274f5c1f48c5341d8c6d9/README.md)

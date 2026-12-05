@@ -117,6 +117,25 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
 .carousel-thumb:nth-child(n+26) img { object-fit: contain; }
 .carousel-thumb[aria-current] { border-color: var(--teal); background: white; }
 .carousel-thumb:focus-visible { outline-offset: -3px; }
+/* A portrait video cover shares the existing slide size with a compact caption. */
+.community-reel { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr); align-items: center; background: var(--cream); }
+.reel-cover { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: var(--teal); }
+.reel-card-copy { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; min-width: 0; padding: clamp(.65rem, 2.5vw, 1.75rem); }
+.reel-eyebrow { font-size: .75rem; font-weight: 700; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; }
+.reel-card-copy h3 { margin: 0; font: 700 clamp(1.15rem, 3.2vw, 2.2rem)/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; }
+.reel-direct { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .9rem; font-weight: 700; }
+.carousel-thumb--reel { position: relative; }
+.reel-thumb-badge { position: absolute; inset: auto .3rem .3rem auto; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 2px solid white; border-radius: 50%; background: var(--ink); color: white; pointer-events: none; }
+.reel-dialog { width: min(28rem, calc(100% - 1rem)); max-width: calc(100% - 1rem); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); margin: auto; padding: clamp(.65rem, 3vw, 1.25rem); border: 0; border-radius: 1rem; color: var(--ink); background: var(--paper); overflow-y: auto; overscroll-behavior: contain; }
+.reel-dialog::backdrop { background: #001e25d9; }
+.reel-dialog-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.reel-dialog-header h2 { flex: 1 1 10rem; font-size: 1.5rem; }
+.reel-dialog-header .reel-close { flex: none; }
+#reel-privacy { margin-bottom: 1rem; font-size: .95rem; }
+.reel-player { margin-block: 1rem; }
+.reel-player iframe { display: block; width: 100%; height: 700px; border: 0; border-radius: .5rem; background: white; }
+.reel-status { margin-block: .75rem; font-size: .9rem; }
+.reel-status:empty { display: none; }
 .quiz-strip { background: white; border-block: 1px solid #eeeee6; padding-block: 1.5rem; }
 .quiz-strip-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .quiz-art { width: 4.5rem; flex: 0 0 4.5rem; }

@@ -4,19 +4,21 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 // Expected footer markup, including the verified PPN membership added on 3 November 2026.
+// Includes the approved Social Fabric Software branding applied on 2 December 2026;
+// reversing that text change reproduces every preceding footer hash exactly.
 // Intentional future content changes must explicitly update this fixture.
 const originals = {
-  '404.html': '7a565aa09255c340293288dbef7c0ff0195bfd63544c0a93ce246f4d98e125eb',
-  'about.html': '3419b85385d9ffa27f6f98a489c43caa7fbfc9d7b32361bfa1369cc97ef90b85',
-  'accessibility.html': '2ac4e700d001adcdd0c334fe0e80b6c90ca83c23f49a46e531d59bf5c96e72df',
-  'citywest-supports.html': 'a2f41a8675cdc580629ca04d1db2fc946d61599c5609b3e047c63ca6d3e7c379',
-  'contact.html': '9b1aad4918c5dfc169c10880e1c01cb9008822cea7ce854fa075d23b221c797d',
-  'facts.html': '308262862f40210cce8359ccdacb39a452cfad153a98abf99416d92a1451396a',
-  'gallery.html': '34f5d786bb2aaa7bce914aede25b9381f15b01bbb10c3bd534a57ef8c80a11ef',
-  'index.html': 'f604b793c49cb3059aabf00b506e53c629831f29fcd04491ed73493edb400704',
-  'learn.html': '2c494b9cd55a5f2627e70f60ead9e639918c11edf0ccdba76d893b9a47c85583',
-  'privacy.html': '5a907ba2911b681657e3abb3603bc240cdd15529fd96499c8923b3a3395a2a66',
-  'quiz.html': 'bec6791f30a99e8f300c6eb8b9bd132de53f7b96d083848e4dd07bb3b7cf6252',
+  '404.html': '8f3f32e55433403df7897ada403a04b41b18e6b72080456923dd8261e351843b',
+  'about.html': 'e00ab14faeea239ec1b0967dcee35b8f2b2a1df8b1e0be6b3a12d38bfe5fdbb2',
+  'accessibility.html': '49580f299a8066b4c8bd55089fb7dd9b525435990426dbf760c805104458679c',
+  'citywest-supports.html': 'd200e93ddaa48f89bc518388f771cd752269ccc39efc168ce1ac102548f718b0',
+  'contact.html': '019d4f63f9dee14f24d13dc9f6b57b688d23b0b9453ee8bcad7ebdf0bc49f1d6',
+  'facts.html': 'be58ae38e60729541cc4eef395ad5eab3ef048bd7106220d423e14fe6daf01d4',
+  'gallery.html': 'ca4a8f9e5425393a73f6b107dea7d02ffb81b55f78a6ff9d164be841da5fa626',
+  'index.html': 'b09bbeffc6a9428b8cc0908b87e482df721a82c1bdaf11e8805391be00ae38b8',
+  'learn.html': '064d2cd5561d659b916879a0208190bf8a1039d4e2bab27a34c5d467db92057b',
+  'privacy.html': '568c55420bc24876998036f87de3009e38d433b6f237104266a8fe5d4b9df996',
+  'quiz.html': '3b47d3d2b8bb2d0d15171718373273fbf956cb555bc490241c73b44f1b0016a3',
 };
 
 test('footer retains the verified PPN membership, Quiz label, links, images and no-script routes', () => {
