@@ -2,10 +2,10 @@ import { test, expect } from '@playwright/test';
 import { expectTextReflow } from './text-reflow.mjs';
 const email = 'saggartcitywesttogether@gmail.com';
 
-// Original event posters remain slides 14-16, not a separate disclosure.
+// Original event posters follow the first reel at slides 15-17.
 async function checkGalleryPosters(page, hasTouch, scripts = true) {
   const files = ['potluck-poster.jpg', 'human-library-poster.jpg', 'village-clean-up-poster.jpg'];
-  const posterStart = 13;
+  const posterStart = 14;
   await expect(page.locator('.community-slide')).toHaveCount(32);
   await expect(page.locator('.event-archive')).toHaveCount(0);
   for (let i = 0; i < files.length; i++) {

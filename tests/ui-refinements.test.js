@@ -46,7 +46,7 @@ test('Facts resources retain all sources and visible context in a task-first rea
     assert.match(article, /class="resource-context"/);
   }
 });
-test('gallery preserves all 31 photographs before the additional reel', () => {
+test('gallery preserves all 31 photographs after the first reel', () => {
   const html = read('index.html');
   const expected = JSON.parse(read('tests/fixtures/community-gallery.json')).images;
   const slides = html.match(/<figure class="community-slide"[\s\S]*?<\/figure>/g);
@@ -59,9 +59,9 @@ test('gallery preserves all 31 photographs before the additional reel', () => {
   assert.equal(expected[0].src, 'assets/images/community/samhain-costume-activities-2026.jpg');
   assert.deepEqual(slides.map(slide => slide.match(/<img src="([^"]+)"/)[1]), expected.map(image => image.src));
   slides.forEach((slide, i) => {
-    assert.ok(slide.includes(`data-image-index="${i}"`));
-    assert.ok(slide.includes(`aria-label="${i + 1} of 32"`));
-    assert.ok(thumbnails[i].includes(`data-slide="${i}"`));
+    assert.ok(slide.includes(`data-image-index="${i + 1}"`));
+    assert.ok(slide.includes(`aria-label="${i + 2} of 32"`));
+    assert.ok(thumbnails[i].includes(`data-slide="${i + 1}"`));
     assert.ok(thumbnails[i].includes(`src="${expected[i].src}"`));
     assert.doesNotMatch(slide, /<figcaption/);
     const bytes = readFileSync(new URL('../' + expected[i].src, import.meta.url));

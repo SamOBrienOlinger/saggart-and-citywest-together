@@ -114,14 +114,13 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
 .carousel-thumb { flex: 0 0 calc((100% - 1.65rem) / 4.3); min-width: 54px; aspect-ratio: 1; padding: 3px; border: 2px solid transparent; border-radius: .6rem; background: #e9eeeb; }
 .carousel-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: .3rem; }
 /* Preserve the full framing of the original slides 26–28 and the added photos. */
-.carousel-thumb:nth-child(n+26) img { object-fit: contain; }
+.carousel-thumb:nth-child(n+27) img, .carousel-thumb--reel img { object-fit: contain; }
 .carousel-thumb[aria-current] { border-color: var(--teal); background: white; }
 .carousel-thumb:focus-visible { outline-offset: -3px; }
 /* A portrait video cover shares the existing slide size with a compact caption. */
 .community-reel { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr); align-items: center; background: var(--cream); }
 .reel-cover { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: var(--teal); }
 .reel-card-copy { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; min-width: 0; padding: clamp(.65rem, 2.5vw, 1.75rem); }
-.reel-eyebrow { font-size: .75rem; font-weight: 700; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; }
 .reel-card-copy h3 { margin: 0; font: 700 clamp(1.15rem, 3.2vw, 2.2rem)/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; }
 .reel-direct { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .9rem; font-weight: 700; }
 .carousel-thumb--reel { position: relative; }
@@ -134,8 +133,6 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
 #reel-privacy { margin-bottom: 1rem; font-size: .95rem; }
 .reel-player { margin-block: 1rem; }
 .reel-player iframe { display: block; width: 100%; height: 700px; border: 0; border-radius: .5rem; background: white; }
-.reel-status { margin-block: .75rem; font-size: .9rem; }
-.reel-status:empty { display: none; }
 .quiz-strip { background: white; border-block: 1px solid #eeeee6; padding-block: 1.5rem; }
 .quiz-strip-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .quiz-art { width: 4.5rem; flex: 0 0 4.5rem; }

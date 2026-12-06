@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const originals = JSON.parse(readFileSync(new URL('../tests/fixtures/community-gallery.json', import.meta.url), 'utf8')).images;
 
-test('gallery preserves the approved 31-image order and framing before the reel', async ({ page }) => {
+test('gallery preserves the approved 31-image order and framing after the reel', async ({ page }) => {
   await page.goto('/');
   const slides = page.locator('.community-slide:not(.community-reel)');
   const thumbnails = page.locator('.carousel-thumb:not(.carousel-thumb--reel) img');

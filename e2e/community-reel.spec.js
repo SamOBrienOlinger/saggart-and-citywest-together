@@ -19,11 +19,12 @@ function watchInstagramRequests(page) {
   return requests;
 }
 
-async function selectReel(page, hasTouch) {
+async function openHomepageWithReel(page) {
   await page.goto('/');
   await expect(page.locator('.carousel-controls')).toBeVisible();
-  await activate(page.locator('.carousel-thumb[data-slide="31"]'), hasTouch);
-  await expect(page.locator('[data-current]')).toHaveText('32');
+  await expect(page.locator('[data-current]')).toHaveText('1');
+  await expect(page.locator('.community-slide').first()).toHaveClass('community-slide community-reel');
+  await expect(page.locator('.carousel-thumb').first()).toHaveAttribute('aria-current', 'true');
   await expect(page.locator('.community-reel')).toHaveAttribute('aria-hidden', 'false');
 }
 
@@ -34,7 +35,7 @@ test('Instagram loads only after explicit consent and stops when the reel dialog
     contentType: 'text/html',
     body: '<!doctype html><html><body><main>Instagram embed stub</main></body></html>',
   }));
-  await selectReel(page, hasTouch);
+  await openHomepageWithReel(page);
   const opener = page.locator('[data-open-reel]');
   const dialog = page.locator('.reel-dialog');
   const load = dialog.locator('.reel-load');
@@ -73,26 +74,24 @@ test('Instagram loads only after explicit consent and stops when the reel dialog
   await expect(opener).toBeFocused();
 });
 
-test('the reel card and dialog fit the viewport and retain direct Instagram links', async ({ page, hasTouch }) => {
+test('the first reel card and dialog fit the viewport without the removed labels', async ({ page, hasTouch }) => {
   const requests = watchInstagramRequests(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await selectReel(page, hasTouch);
+  await openHomepageWithReel(page);
   const card = page.locator('.community-reel');
-  await expect(card).toHaveAttribute('aria-label', '32 of 32');
+  await expect(card).toHaveAttribute('aria-label', '1 of 32');
   await expect(card).toContainText('A World of Rhythm');
   const image = card.locator(`img[src="${cover}"]`);
   await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   await expect(page.locator('.carousel-thumb--reel img')).toHaveAttribute('src', cover);
-  const cardLink = card.locator(`a[href="${reelURL}"]`);
-  await expect(cardLink).toBeVisible();
-  await expect(cardLink).toHaveAttribute('target', '_blank');
-  await expect(cardLink).toHaveAttribute('rel', /noopener/);
-  await expect(cardLink).toHaveAttribute('rel', /noreferrer/);
+  await expect(card.locator('.reel-eyebrow')).toHaveCount(0);
+  await expect(card.locator(`a[href="${reelURL}"]`)).toHaveCount(0);
+  await expect(page.getByText('Open on Instagram', { exact: true })).toHaveCount(0);
   await expectTextReflow(page, expect, 'reel card');
   await activate(card.locator('[data-open-reel]'), hasTouch);
   const dialog = page.locator('.reel-dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(`a[href="${reelURL}"]`)).toBeVisible();
+  await expect(dialog.locator(`a[href="${reelURL}"]`)).toHaveCount(0);
   await expectTextReflow(page, expect, 'reel dialog');
   await expect(page.locator('iframe')).toHaveCount(0);
   expect(requests).toEqual([]);
@@ -107,7 +106,12 @@ test.describe('without JavaScript', () => {
     await card.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
     await expect(card).toBeInViewport();
     await expect(card.locator('[data-open-reel]')).toBeHidden();
-    await expect(card.locator(`a[href="${reelURL}"]`)).toBeVisible();
+    const fallback = card.locator(`a[href="${reelURL}"]`);
+    await expect(fallback).toBeVisible();
+    await expect(fallback).toContainText('Watch reel');
+    await expect(fallback).toHaveAttribute('target', '_blank');
+    await expect(fallback).toHaveAttribute('rel', /noopener/);
+    await expect(fallback).toHaveAttribute('rel', /noreferrer/);
     await expect(card.locator(`a[href="${reelURL}"]`)).toBeInViewport();
     await expect(page.locator('iframe')).toHaveCount(0);
     await expectTextReflow(page, expect, 'reel without JavaScript');

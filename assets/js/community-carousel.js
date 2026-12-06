@@ -94,7 +94,6 @@ if (carousel) {
   if (reelOpener && reelDialog && typeof reelDialog.showModal === 'function') {
     const player = reelDialog.querySelector('#reel-player');
     const loadButton = reelDialog.querySelector('.reel-load');
-    const status = reelDialog.querySelector('.reel-status');
     reelOpener.hidden = false;
     reelOpener.addEventListener('click', () => reelDialog.showModal());
     loadButton.addEventListener('click', () => {
@@ -105,7 +104,6 @@ if (carousel) {
       frame.allow = 'fullscreen; encrypted-media; picture-in-picture';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      status.textContent = 'If the reel does not appear, open it on Instagram using the link below.';
       player.hidden = false;
       player.replaceChildren(frame);
       loadButton.hidden = true;
@@ -123,7 +121,6 @@ if (carousel) {
       player.replaceChildren();
       player.hidden = true;
       loadButton.hidden = false;
-      status.textContent = '';
       reelOpener.focus({preventScroll: true});
     });
   }

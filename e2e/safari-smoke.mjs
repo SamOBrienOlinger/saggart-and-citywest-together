@@ -159,9 +159,9 @@ try {
   await countIs(1);
   await click('[data-previous]');
   await countIs(itemCount);
-  await click(`[data-slide="${imageCount - 1}"]`);
-  await countIs(imageCount);
-  await click(`[data-image-index="${imageCount - 1}"]`);
+  await click(`[data-slide="${itemCount - 1}"]`);
+  await countIs(itemCount);
+  await click(`[data-image-index="${itemCount - 1}"]`);
   await visible('.image-dialog');
   await click('.dialog-close');
   await driver.wait(() => driver.executeScript('return !document.querySelector(".image-dialog").open'), 10000);
