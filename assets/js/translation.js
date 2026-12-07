@@ -17,7 +17,10 @@ export const originalPageUrl = pageUrl => {
   const page = new URL(pageUrl);
   if (page.hostname.endsWith('.translate.goog')) {
     page.protocol = 'https:';
-    page.host = 'samobrienolinger.github.io';
+    // Google Translate proxy hostnames for the branded subdomain contain this suffix.
+    // Retain the legacy GitHub Pages proxy path for previously shared links.
+    const brandedProxy = page.hostname.includes('socialfabricsoftware-com.translate.goog');
+    page.host = brandedProxy ? 'saggart-citywest.socialfabricsoftware.com' : 'samobrienolinger.github.io';
     for (const key of [...page.searchParams.keys()]) if (key.startsWith('_x_tr_')) page.searchParams.delete(key);
   }
   if (!['https:', 'http:'].includes(page.protocol)) throw new Error('Unsupported page address');
