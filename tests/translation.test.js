@@ -54,6 +54,13 @@ test('language switching uses the original page and retains its section', () => 
   assert.throws(() => buildTranslationUrl('fr', 'javascript:alert(1)'));
 });
 
+test('branded subdomain translation returns to the original page and keeps its section', () => {
+  const translated = 'https://saggart--citywest-socialfabricsoftware-com.translate.goog/facts.html?view=full&_x_tr_sl=en&_x_tr_tl=fr&_x_tr_hl=en#local-cso';
+  const url = new URL(buildTranslationUrl('pl', translated));
+  assert.equal(url.searchParams.get('u'), 'https://saggart-citywest.socialfabricsoftware.com/facts.html?view=full#local-cso');
+  assert.equal(url.searchParams.get('tl'), 'pl');
+});
+
 test('every public page keeps fallback languages in sync with the shared configuration', async () => {
   const { readdir } = await import('node:fs/promises');
   const root = new URL('../', import.meta.url);
