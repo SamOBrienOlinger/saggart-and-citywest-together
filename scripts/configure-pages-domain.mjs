@@ -9,7 +9,9 @@ export function normalisePagesBase(value) {
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
     throw new Error('Expected an HTTPS Pages base URL without credentials, query or fragment');
   }
-  url.pathname = url.pathname.replace(/\\/+$/, '') + '/';
+  let path = url.pathname;
+  while (path.endsWith('/')) path = path.slice(0, -1);
+  url.pathname = path + '/';
   return url.href;
 }
 
