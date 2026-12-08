@@ -6,6 +6,12 @@ import { pathToFileURL } from 'node:url';
 export const legacyBase = 'https://samobrienolinger.github.io/saggart-and-citywest-together/';
 export function normalisePagesBase(value) {
   const url = new URL(value);
+  // configure-pages can report http while a custom-domain certificate is
+  // provisioning or Enforce HTTPS is off. Always publish secure metadata
+  // for the two known Pages hosts; never introduce an HTTP canonical URL.
+  if (url.protocol === 'http:' && ['saggart-citywest-together.socialfabricsoftware.com', 'samobrienolinger.github.io'].includes(url.hostname) && !url.port) {
+    url.protocol = 'https:';
+  }
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
     throw new Error('Expected an HTTPS Pages base URL without credentials, query or fragment');
   }

@@ -34,3 +34,10 @@ test('canonical metadata follows the published hostname and route', () => {
   assert.ok(configurePageHtml(html, legacyBase, 'index.html').includes('rel="canonical" href="' + legacyBase + '"'));
   assert.equal(configurePageHtml(html, canonical, '404.html'), html);
 });
+
+test('Pages metadata reported over HTTP becomes the secure canonical URL', () => {
+  assert.equal(normalisePagesBase('http://saggart-citywest-together.socialfabricsoftware.com'), canonical);
+  assert.equal(normalisePagesBase('http://samobrienolinger.github.io/saggart-and-citywest-together/'), legacyBase);
+  assert.throws(() => normalisePagesBase('http://example.com/'));
+  assert.throws(() => normalisePagesBase('http://saggart-citywest-together.socialfabricsoftware.com:8080/'));
+});
