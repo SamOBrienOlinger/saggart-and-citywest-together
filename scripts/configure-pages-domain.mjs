@@ -15,10 +15,15 @@ export function normalisePagesBase(value) {
   return url.href;
 }
 
-export function configurePageHtml(html, baseUrl) {
+export function configurePageHtml(html, baseUrl, filename) {
   const base = normalisePagesBase(baseUrl);
-  return html.replaceAll('<base href="' + legacyBase + '">', '<base href="' + base + '">')
+  const updated = html.replaceAll('<base href="' + legacyBase + '">', '<base href="' + base + '">')
     .replaceAll(encodeURIComponent(legacyBase), encodeURIComponent(base));
+  // Canonical URLs reflect the actual deployment, not a future hostname.
+  if (!filename || filename === '404.html') return updated;
+  const canonical = new URL(filename === 'index.html' ? './' : filename, base).href;
+  if (updated.includes('rel="canonical"')) return updated;
+  return updated.replace('</head>', '<link rel="canonical" href="' + canonical + '">\n</head>');
 }
 
 async function main() {
@@ -27,7 +32,7 @@ async function main() {
   for (const filename of (await readdir(root)).filter(name => name.endsWith('.html'))) {
     const file = new URL(filename, root);
     const html = await readFile(file, 'utf8');
-    const updated = configurePageHtml(html, base);
+    const updated = configurePageHtml(html, base, filename);
     if (updated !== html) await writeFile(file, updated, 'utf8');
   }
   console.log('Configured published 404 and translation fallback URLs for ' + base);

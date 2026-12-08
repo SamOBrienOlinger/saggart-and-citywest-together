@@ -20,7 +20,6 @@ export const originalPageUrl = pageUrl => {
     // Match the exact Google Translate proxy hostname for each supported origin.
     // Keep previously shared GitHub Pages translation URLs working during cutover.
     const sourceHosts = {
-      'www-saggart--citywest--together-socialfabricsoftware-com.translate.goog': 'www.saggart-citywest-together.socialfabricsoftware.com',
       'saggart--citywest--together-socialfabricsoftware-com.translate.goog': 'saggart-citywest-together.socialfabricsoftware.com',
       'samobrienolinger-github-io.translate.goog': 'samobrienolinger.github.io',
     };

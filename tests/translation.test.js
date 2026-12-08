@@ -56,7 +56,6 @@ test('language switching uses the original page and retains its section', () => 
 
 test('branded subdomain translation returns to the original page and keeps its section', () => {
   for (const [proxy, host] of [
-    ['www-saggart--citywest--together-socialfabricsoftware-com.translate.goog', 'www.saggart-citywest-together.socialfabricsoftware.com'],
     ['saggart--citywest--together-socialfabricsoftware-com.translate.goog', 'saggart-citywest-together.socialfabricsoftware.com'],
   ]) {
     const translated = `https://${proxy}/facts.html?view=full&_x_tr_sl=en&_x_tr_tl=fr&_x_tr_hl=en#local-cso`;

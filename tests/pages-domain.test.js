@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { configurePageHtml, legacyBase, normalisePagesBase } from '../scripts/configure-pages-domain.mjs';
 
-const canonical = 'https://www.saggart-citywest-together.socialfabricsoftware.com/';
+const canonical = 'https://saggart-citywest-together.socialfabricsoftware.com/';
 
 test('legacy Pages deployment retains the original base and translation URLs', async () => {
   const html = await readFile(new URL('../404.html', import.meta.url), 'utf8');
@@ -25,4 +25,12 @@ test('invalid deployment bases are rejected', () => {
   for (const url of ['http://example.com', 'https://example.com?x=1', 'https://example.com/#fragment', 'https://user:pass@example.com/']) {
     assert.throws(() => normalisePagesBase(url));
   }
+});
+
+test('canonical metadata follows the published hostname and route', () => {
+  const html = '<html><head><title>Site</title></head></html>';
+  assert.ok(configurePageHtml(html, canonical, 'index.html').includes('rel="canonical" href="' + canonical + '"'));
+  assert.ok(configurePageHtml(html, canonical, 'facts.html').includes('rel="canonical" href="' + canonical + 'facts.html"'));
+  assert.ok(configurePageHtml(html, legacyBase, 'index.html').includes('rel="canonical" href="' + legacyBase + '"'));
+  assert.equal(configurePageHtml(html, canonical, '404.html'), html);
 });
