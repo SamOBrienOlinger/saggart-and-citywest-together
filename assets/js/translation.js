@@ -17,7 +17,13 @@ export const originalPageUrl = pageUrl => {
   const page = new URL(pageUrl);
   if (page.hostname.endsWith('.translate.goog')) {
     page.protocol = 'https:';
-    page.host = 'samobrienolinger.github.io';
+    // Match the exact Google Translate proxy hostname for each supported origin.
+    // Keep previously shared GitHub Pages translation URLs working during cutover.
+    const sourceHosts = {
+      'saggart--citywest--together-socialfabricsoftware-com.translate.goog': 'saggart-citywest-together.socialfabricsoftware.com',
+      'samobrienolinger-github-io.translate.goog': 'samobrienolinger.github.io',
+    };
+    page.host = sourceHosts[page.hostname] ?? 'samobrienolinger.github.io';
     for (const key of [...page.searchParams.keys()]) if (key.startsWith('_x_tr_')) page.searchParams.delete(key);
   }
   if (!['https:', 'http:'].includes(page.protocol)) throw new Error('Unsupported page address');

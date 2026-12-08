@@ -32,7 +32,7 @@ Saggart & Citywest Together's distinguishing proposition is its **specific neigh
 
 ### Contribution within the wider learning portfolio
 
-Alongside [Journeys to Ireland](https://journeystoireland.socialfabricsoftware.com/), which explores migration and settlement, and [Stopped: Both Sides](https://samobrienolinger.github.io/stopped-both-sides/), which explores public/Garda encounters, this site supplies the **hyperlocal community-learning layer**. Together they offer a potentially useful combination of migration understanding, local belonging and rights literacy. They remain separate resources, not an integrated public service.
+Alongside [A New Life in Ireland](https://journeystoireland.socialfabricsoftware.com/), which explores migration and settlement, and [Stopped: Both Sides](https://samobrienolinger.github.io/stopped-both-sides/), which explores public/Garda encounters, this site supplies the **hyperlocal community-learning layer**. Together they offer a potentially useful combination of migration understanding, local belonging and rights literacy. They remain separate resources, not an integrated public service.
 
 Local content review and user testing are needed to establish whether visitors find appropriate information and participation opportunities more easily. These are intended contributions, not measured outcomes. The comparator description was checked against its official website on **14 September 2026**; no affiliation, endorsement or exhaustive claim of uniqueness is implied.
 
@@ -172,3 +172,7 @@ Edit photograph details in `assets/data/history-photos.js` and local stories in
 `assets/data/content.js`, then run `node scripts/build-learning-page.mjs`. The
 generated HTML is committed so the whole section is available to page translators.
 Gallery styles and behaviour are in `assets/css/gallery.css` and `assets/js/gallery.js`.
+
+### Custom-domain cutover
+
+The intended permanent URL is `https://saggart-citywest-together.socialfabricsoftware.com/`. GitHub Pages Actions uses its configured base URL to set published canonical links, the 404 base and translation fallbacks. The existing project URL remains the public link until the new address has passed HTTPS and browser checks. Set the custom domain in Settings → Pages before switching the existing Cloudflare CNAME to DNS only. No project `www` record is needed.
