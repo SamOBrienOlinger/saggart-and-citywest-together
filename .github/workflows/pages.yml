@@ -30,7 +30,12 @@ jobs:
       - name: Run tests
         run: npm test
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Set deployment-specific site URLs
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/configure-pages-domain.mjs
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

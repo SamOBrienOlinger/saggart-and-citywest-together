@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent.parent
-PRODUCTION_BASE = '<base href="https://saggart-citywest.socialfabricsoftware.com/">'
+PRODUCTION_BASE = '<base href="https://samobrienolinger.github.io/saggart-and-citywest-together/">'
 
 
 class SiteTestHandler(SimpleHTTPRequestHandler):
