@@ -172,3 +172,7 @@ Edit photograph details in `assets/data/history-photos.js` and local stories in
 `assets/data/content.js`, then run `node scripts/build-learning-page.mjs`. The
 generated HTML is committed so the whole section is available to page translators.
 Gallery styles and behaviour are in `assets/css/gallery.css` and `assets/js/gallery.js`.
+
+### Custom-domain cutover
+
+The intended permanent URL is `https://saggart-citywest-together.socialfabricsoftware.com/`. GitHub Pages Actions uses its configured base URL to set published canonical links, the 404 base and translation fallbacks. The existing project URL remains the public link until the new address has passed HTTPS and browser checks. Set the custom domain in Settings → Pages before switching the existing Cloudflare CNAME to DNS only. No project `www` record is needed.
