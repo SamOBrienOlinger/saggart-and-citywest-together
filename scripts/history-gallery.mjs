@@ -15,7 +15,7 @@ export const renderHistoryGallery = () => `
       <figcaption class="gallery-caption">
         ${photo.label !== photo.title ? `<p class="gallery-topic">${escape(photo.label)}</p>` : ''}
         <h3 id="title-${photo.id}" data-gallery-title>${escape(photo.title)}</h3>
-        ${photo.description ? `<p>${escape(photo.description)}</p>` : ''}
+        ${photo.description ? `<p>${escape(photo.description)}${photo.relatedResource ? ` <a href="${escape(photo.relatedResource.url)}" target="_blank" rel="noopener noreferrer">${escape(photo.relatedResource.label)}<span class="sr-only"> (opens in a new tab)</span></a>.` : ''}</p>` : ''}
         ${photo.credit ? `<p class="gallery-attribution">${escape(photo.credit)}</p>` : ''}
         <div class="gallery-photo-actions"><button type="button" class="gallery-open" data-gallery-open hidden>View full photograph</button><a class="gallery-source" href="${escape(photo.source)}" target="_blank" rel="noopener noreferrer">Photo source<span class="sr-only"> (opens in a new tab)</span></a></div>
       </figcaption>

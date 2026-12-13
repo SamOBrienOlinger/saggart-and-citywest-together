@@ -1,4 +1,4 @@
-name: Repeat iPhone history-link regression
+name: Repeat mobile history-link regression
 
 on:
   pull_request:
@@ -39,6 +39,29 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: history-links-iphone-repeat
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14
+
+  android-native-repeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Stress native history fragment navigation without retries
+        run: npx playwright test e2e/history-links.spec.js --project=chromium-android-emulation --grep 'history link works without JavaScript' --repeat-each=30 --workers=2 --retries=0
+      - name: Preserve regression evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: history-links-android-native-repeat
           path: |
             test-results/
             playwright-report/

@@ -70,8 +70,18 @@ test.describe('progressive enhancement', () => {
   test('history link works without JavaScript', async ({ page }) => {
     await page.goto('/learn.html#history-stories');
     await expect(page.locator('.photo-gallery')).not.toHaveClass(/is-ready/);
+    // Native fragment jumps must not compete with an initial smooth scroll.
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
     await millLink(page).press('Enter');
     await expect(page).toHaveURL(/#photo-mill$/);
+    await expect(page.locator('#photo-mill')).toBeInViewport();
+    await expect(page.locator('.gallery-slide:visible')).toHaveCount(6);
+    await page.goBack();
+    await expect(page).toHaveURL(/#history-stories$/);
+    await page.goForward();
+    await expect(page).toHaveURL(/#photo-mill$/);
+    await expect(page.locator('#photo-mill')).toBeInViewport();
+    await page.reload();
     await expect(page.locator('#photo-mill')).toBeInViewport();
     await expect(page.locator('.gallery-slide:visible')).toHaveCount(6);
   });

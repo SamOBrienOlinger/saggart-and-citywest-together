@@ -31,6 +31,10 @@ export const historyPhotos = [
     "label": "The mill",
     "title": "A historic local mill",
     "description": "A glimpse of the area’s industrial heritage.",
+    "relatedResource": {
+      "label": "Explore the 1816 mill map and excerpts from Kit Brady’s interview",
+      "url": "https://www.askaboutireland.ie/reading-room/history-heritage/built-heritage-1700-today/the-mills-of-south-dublin/saggart-swift-brook-mill/"
+    },
     "credit": "Photo: Thomas H. Mason, Mason Photographic Collection, c. 1890–1910; National Library of Ireland reference M12/3. No known copyright restrictions.",
     "src": "assets/images/historic-saggart-mill-1024.webp",
     "srcset": null,
