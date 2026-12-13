@@ -20,17 +20,48 @@ test('sun rises before the logo fades, then restores the original hero', async (
   await expect(overlay).toBeVisible();
   expect(await sun.evaluate(node => new DOMMatrix(getComputedStyle(node).transform).m42)).toBeGreaterThan(0);
   await expect(logo).toHaveCSS('opacity', '1');
-  // At the arrival point the sun has stopped; only the logo is fading.
-  await sun.evaluate(async node => {
-    const rise = node.getAnimations().find(animation => animation.animationName === 'hero-sun-rise');
-    if (rise) await rise.finished;
+  // Observe real playback in the page: protocol round trips can miss the fade.
+  const phase = await scene.evaluate(async node => {
+    const sun = node.querySelector('.hero-rising-sun');
+    const logo = node.querySelector('.hero-sun-logo');
+    const rise = sun.getAnimations().find(animation => animation.animationName === 'hero-sun-rise');
+    if (!rise) throw new Error('The sunrise animation did not start');
+    await rise.finished;
+    const arrivalY = new DOMMatrix(getComputedStyle(sun).transform).m42;
+    return new Promise((resolve, reject) => {
+      let frame;
+      let lastSample;
+      const deadline = setTimeout(() => {
+        cancelAnimationFrame(frame);
+        reject(new Error(`Logo fade was not observed within 1200ms: ${JSON.stringify(lastSample)}`));
+      }, 1200);
+      const sample = () => {
+        lastSample = {
+          arrivalY,
+          sunY: new DOMMatrix(getComputedStyle(sun).transform).m42,
+          logoOpacity: Number(getComputedStyle(logo).opacity),
+          state: node.dataset.sunriseState,
+        };
+        if (lastSample.logoOpacity < .95) {
+          clearTimeout(deadline);
+          resolve(lastSample);
+          return;
+        }
+        frame = requestAnimationFrame(sample);
+      };
+      sample();
+    });
   });
-  expect(await sun.evaluate(node => new DOMMatrix(getComputedStyle(node).transform).m42)).toBeLessThan(.01);
-  await expect.poll(() => logo.evaluate(node => Number(getComputedStyle(node).opacity)),
-    { timeout: 1200 }).toBeLessThan(.95);
-  expect(await logo.evaluate(node => Number(getComputedStyle(node).opacity))).toBeGreaterThan(0);
+  // At the arrival point the sun has stopped; only the logo is fading.
+  expect(Math.abs(phase.arrivalY)).toBeLessThan(.01);
+  expect(Math.abs(phase.sunY)).toBeLessThan(.01);
+  expect(phase.logoOpacity).toBeLessThan(.95);
+  expect(phase.logoOpacity).toBeGreaterThan(0);
+  expect(phase.state).toBe('running');
   await expect(scene).toHaveAttribute('data-sunrise-state', 'complete', { timeout: 3000 });
   await expect(overlay).toBeHidden();
+  await expect(scene).not.toHaveClass(/sunrise-running/);
+  await expect(scene.locator('.home-hero-still')).toBeVisible();
   await expect(scene.locator('.home-hero-still')).toHaveAttribute('src', 'assets/images/hero-saggart-citywest-v12.jpg');
   const size = await scene.boundingBox();
   expect(size.width / size.height).toBeCloseTo(1.5, 2);
