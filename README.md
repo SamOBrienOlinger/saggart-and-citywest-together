@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/images/pride-logo.jpg" alt="Saggart and Citywest Together community logo" width="88"></p>
-
 # Saggart & Citywest Together
 
 **Discover the area. Find local support. Be part of the community.**
@@ -12,10 +10,7 @@ A welcoming guide to Saggart and Citywest, County Dublin, for newcomers and esta
 
 <p align="center">
   <a href="https://saggart-citywest-together.socialfabricsoftware.com/">
-    <picture>
-      <source media="(max-width: 600px)" srcset="docs/screenshots/home-mobile.png">
-      <img src="docs/screenshots/home-desktop.png" width="960" alt="Live homepage with an illustrated landscape, Our area Our story Together heading and prominent links to explore, services and facts">
-    </picture>
+    <img src="docs/screenshots/home-community.png" width="960" alt="Saggart and Citywest Together homepage with the illustrated local landscape, service links and community photograph of two people in Samhain costumes">
   </a>
 </p>
 
