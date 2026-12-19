@@ -1,10 +1,15 @@
 import { test, expect } from '@playwright/test';
 
 const selector = '.explore-topic--community';
-async function checkIcons(page) {
+async function checkIcons(page, scripts = true) {
   const button = page.locator(selector);
   await expect(button).toHaveAccessibleName('Community');
-  await expect(button).toHaveAttribute('href', '#community');
+  if (scripts) {
+    await expect(button).toHaveRole('button');
+    await expect(button).toHaveAttribute('aria-controls', 'community');
+  } else {
+    await expect(button).toHaveAttribute('href', '#community');
+  }
   await expect(button.locator('.explore-topic-label')).toHaveText('Community');
   await expect(button.locator('.explore-community-icons')).toHaveAttribute('aria-hidden', 'true');
   const icons = button.locator('img');
@@ -92,7 +97,7 @@ test.describe('Community shortcut without JavaScript', () => {
 
   test('Community icons and anchor work without JavaScript', async ({ page, baseURL }) => {
     await page.goto(new URL('/learn.html', baseURL).href);
-    const button = await checkIcons(page);
+    const button = await checkIcons(page, false);
     await button.click();
     await expect(page).toHaveURL(/learn\.html#community$/);
     await expect(page.locator('#community')).toBeInViewport();

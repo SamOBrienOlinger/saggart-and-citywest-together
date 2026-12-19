@@ -1,10 +1,76 @@
-// Native links keep deep links, browser history and keyboard navigation intact.
-const topicLinks = [...document.querySelectorAll('.explore-topic[href^="#"]')];
-const updateCurrentTopic = () => {
-  topicLinks.forEach(link => {
-    if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-};
-updateCurrentTopic();
-window.addEventListener('hashchange', updateCurrentTopic);
+// The static directory and readable sections still work if scripting is unavailable.
+const directory = document.querySelector('.explore-topic-nav');
+const accordion = document.getElementById('learning-content');
+const topics = [...directory.querySelectorAll('a[href^="#"]')].map(link => ({
+  link,
+  panel: document.getElementById(link.hash.slice(1)),
+}));
+
+if (topics.length && topics.every(({ panel }) => panel?.parentElement === accordion)) {
+  const header = document.querySelector('.site-header');
+
+  function expand(selected) {
+    for (const { button, panel } of topics) {
+      panel.hidden = panel !== selected;
+      button.setAttribute('aria-expanded', String(!panel.hidden));
+    }
+  }
+
+  function revealButton(button, opening) {
+    // Closing a tall section above the chosen button may move it off screen.
+    const rect = button.getBoundingClientRect();
+    const top = Math.max(0, header.getBoundingClientRect().bottom) + 12;
+    const space = opening ? Math.min(140, window.innerHeight / 3) : 0;
+    if (rect.top < top || rect.bottom + space > window.innerHeight) {
+      window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+    }
+  }
+
+  for (const topic of topics) {
+    const { link, panel } = topic;
+    const heading = document.createElement('h2');
+    heading.className = 'topic-heading';
+    const button = document.createElement('button');
+    topic.button = button;
+    button.type = 'button';
+    button.id = 'topic-' + panel.id;
+    button.className = link.className;
+    button.setAttribute('aria-controls', panel.id);
+    button.append(...link.childNodes);
+    heading.append(button);
+    panel.setAttribute('aria-labelledby', button.id);
+    panel.before(heading);
+
+    button.addEventListener('click', () => {
+      const opening = panel.hidden;
+      const url = new URL(location.href);
+      url.hash = opening ? panel.id : '';
+      history.pushState(null, '', url);
+      expand(opening ? panel : null);
+      button.focus({ preventScroll: true });
+      revealButton(button, opening);
+    });
+  }
+
+  accordion.className = 'explore-topic-nav topic-accordion';
+  accordion.setAttribute('role', 'group');
+  accordion.setAttribute('aria-labelledby', directory.getAttribute('aria-labelledby'));
+  directory.replaceWith(accordion);
+
+  function followLocation() {
+    const target = document.getElementById(location.hash.slice(1));
+    const selected = topics.find(({ button, panel }) => button === target || panel.contains(target));
+    expand(selected?.panel);
+    if (!selected) return;
+
+    // The gallery handles its own slide selection and scroll for saved photo links.
+    if (target === selected.panel || target === selected.button) {
+      revealButton(selected.button, true);
+    } else if (target.id === 'history-stories') {
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    }
+  }
+
+  followLocation();
+  window.addEventListener('hashchange', followLocation);
+}
