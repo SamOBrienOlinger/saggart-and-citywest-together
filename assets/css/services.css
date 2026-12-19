@@ -1,0 +1,89 @@
+/* The directory uses the same service symbols as the four homepage shortcuts. */
+.directory { padding-block: clamp(1.5rem, 3vw, 2.5rem); scroll-margin-top: 1.5rem; }
+.directory-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: end;
+}
+.directory-tools label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; font-weight: 700; }
+.directory-tools input, .directory-tools select {
+  font: 400 1rem/1.5 Arial, sans-serif;
+  color: var(--ink);
+  background-color: white;
+  border: 1px solid #537571;
+  border-radius: .65rem;
+  min-height: 48px;
+  min-width: 0;
+  width: 100%;
+  padding: .65rem .85rem;
+}
+.directory-tools input:focus, .directory-tools select:focus { outline: 3px solid #00746d; outline-offset: 3px; }
+.directory-tools input::placeholder { color: #4a6467; opacity: 1; }
+.directory-status { margin-block: 1rem 1.25rem; color: #385959; }
+.directory-jumps { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 1.5rem; }
+.directory-jumps a, .directory-return, .directory-feedback a, .service-group a { color: #005759; font-weight: 700; }
+.directory-jumps a, .directory-return, .service-phone { display: inline-block; padding-block: .6rem; min-height: 44px; }
+.directory-groups {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+}
+.service-group {
+  --band: #def1eb;
+  --accent: #006a62;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-inline: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid #bed4ce;
+  border-radius: 1.25rem;
+  background: white;
+  scroll-margin-top: 1.5rem;
+}
+.service-group:target { outline: 3px solid var(--accent); outline-offset: 3px; }
+#english-classes, #local-contacts { --band: #fce6de; --accent: #a94231; }
+#work-and-training, #community { --band: #ffefc7; --accent: #835101; }
+.service-group h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem;
+  margin: 0 clamp(-1.75rem, -2.5vw, -1rem);
+  padding: 1.1rem clamp(1rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  line-height: 1.2;
+  background: var(--band);
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+.service-group h2 svg { flex: none; color: var(--accent); }
+.service-group h2 span { flex: 1 1 8rem; min-width: 0; }
+.service-group ul { list-style: none; padding: 0; margin: 0; }
+.service-group li { padding-block: 1rem; border-bottom: 1px solid #d5e0dc; }
+.service-group h3 { font: 700 1.1rem/1.4 Arial, sans-serif; margin-bottom: .35rem; }
+.service-group h3 a { text-decoration-thickness: .08em; }
+.service-group h3 a[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  inline-size: .85em;
+  block-size: .85em;
+  margin-inline-start: .4em;
+  background: currentColor;
+  mask: url("../icons/box-arrow-up-right.svg") center / contain no-repeat;
+}
+.service-group p { color: #324e4f; margin: 0; }
+.service-group .service-phone { display: inline-flex; gap: .4rem; flex-wrap: wrap; margin-bottom: -.5rem; }
+.service-group .directory-return { align-self: flex-start; margin-block: auto .35rem; font-size: .9375rem; }
+.directory-feedback { margin-block: 2rem 1rem; }
+.directory-feedback h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+.directory-feedback p { margin: 0; }
+body[data-page="services"] main { container-type: inline-size; }
+@container (min-width: 48rem) {
+  .directory-tools { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; }
+}
+@media print {
+  .directory-tools, .directory-jumps, .directory-return, .directory-status { display: none !important; }
+  .directory-groups, .service-group[hidden], .service-group li[hidden] { display: block !important; }
+  .service-group { margin-bottom: 1rem; }
+  .service-group li { break-inside: avoid; }
+}

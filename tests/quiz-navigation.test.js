@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 const pages = readdirSync('.').filter(name => name.endsWith('.html'));
 test('every page has one native Quiz navigation link with the existing menu intact', () => {
-  assert.equal(pages.length, 11);
+  assert.equal(pages.length, 12);
   for (const name of pages) {
     const html = readFileSync(name, 'utf8');
     const nav = html.match(/<ul\b[^>]*\bid="site-menu"[^>]*>[\s\S]*?<\/ul>/)?.[0];

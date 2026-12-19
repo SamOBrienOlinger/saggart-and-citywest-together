@@ -52,8 +52,12 @@ test('mobile support and Facts journeys remain findable in responsive profiles',
     await menu.click();
     await expect(page.locator('#site-menu')).toBeVisible();
     await page.getByRole('link', { name: 'Services and organisations', exact: true }).click();
-    await expect(page.locator('#local-services')).toBeInViewport();
-    await page.getByRole('link', { name: /^Citywest IPAS supports/ }).click();
+    await expect(page).toHaveURL(/\/services\.html$/);
+    await expect(page.locator('#site-menu [data-nav="services"]')).toHaveAttribute('aria-current', 'page');
+    await expectNoHorizontalOverflow(page);
+    const guide = page.locator('main a[href="citywest-supports.html"]');
+    await expect(guide).toHaveAccessibleName('Open the Citywest guide');
+    await guide.click();
     await expect(page.getByRole('heading', { name: 'Citywest IPAS supports', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: /^South Dublin County Council LAIT/ })).toHaveAttribute('href', 'https://sdcc.ie/en/services/community/local-authority-integration-team/');
     await expect(page.getByRole('link', { name: /^IPAS/ }).first()).toHaveAttribute('href', 'https://ipas.irishimmigration.ie/');

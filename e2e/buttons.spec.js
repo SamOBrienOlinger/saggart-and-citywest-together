@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { inspectButtonAppearance } from './button-appearance.mjs';
 import { expectTextReflow } from './text-reflow.mjs';
 
-const pages = ['index.html', 'learn.html', 'facts.html', 'citywest-supports.html',
+const pages = ['index.html', 'learn.html', 'facts.html', 'services.html', 'citywest-supports.html',
   'quiz.html', 'contact.html', 'about.html', 'privacy.html', 'accessibility.html',
   '404.html', 'gallery.html', 'missing/does-not-exist.html'];
 
