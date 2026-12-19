@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { questions } from '../assets/data/questions.js';
 import { expectTextReflow } from './text-reflow.mjs';
 
-const pages = ['index.html', 'learn.html', 'facts.html', 'citywest-supports.html', 'quiz.html', 'contact.html', 'about.html', 'privacy.html', 'accessibility.html', '404.html', 'gallery.html'];
+const pages = ['index.html', 'learn.html', 'facts.html', 'services.html', 'citywest-supports.html', 'quiz.html', 'contact.html', 'about.html', 'privacy.html', 'accessibility.html', '404.html', 'gallery.html'];
 const answers = new Map(questions.map(question => [question.question, question.options[question.correctIndex]]));
 
 async function checkPages(page, scale, testInfo, scriptsEnabled = true) {

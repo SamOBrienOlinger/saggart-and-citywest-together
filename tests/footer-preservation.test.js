@@ -19,6 +19,7 @@ const originals = {
   'learn.html': '064d2cd5561d659b916879a0208190bf8a1039d4e2bab27a34c5d467db92057b',
   'privacy.html': '568c55420bc24876998036f87de3009e38d433b6f237104266a8fe5d4b9df996',
   'quiz.html': '3b47d3d2b8bb2d0d15171718373273fbf956cb555bc490241c73b44f1b0016a3',
+  'services.html': '00996930631a6bac635c1ff17db97c772f20524eef1f6e744b0589c7cac2fe0b',
 };
 
 test('footer retains the verified PPN membership, Quiz label, links, images and no-script routes', () => {

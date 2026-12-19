@@ -179,6 +179,9 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
 .local-services { background: #fff; padding-block: 2.5rem; }
 .services-layout { display: grid; gap: 1.5rem; }
 .services-layout h2 { font-size: clamp(2.35rem, 6vw, 3.5rem); margin-bottom: .7rem; }
+.services-layout .directory-link { margin-top: 1.25rem; }
+.directory-link svg { flex: none; }
+.directory-link:dir(rtl) svg { transform: scaleX(-1); }
 .service-links { display: grid; list-style: none; padding: 0; margin: 0; }
 .service-links li { min-width: 0; border-bottom: 1px solid var(--line); }
 .service-links li:last-child { border-bottom: 0; }

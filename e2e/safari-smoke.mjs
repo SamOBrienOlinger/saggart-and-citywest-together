@@ -90,7 +90,7 @@ try {
   findings.push({ browser: caps.get('browserName'), version: caps.get('browserVersion'), platform: caps.get('platformName') });
   await driver.manage().window().setRect({ width: 1440, height: 1000 });
   const buttonReferences = new Map();
-  for (const path of ['index.html', 'learn.html', 'facts.html', 'citywest-supports.html', 'quiz.html', 'contact.html', 'about.html', 'privacy.html', 'accessibility.html', '404.html', 'gallery.html', 'missing/does-not-exist.html']) {
+  for (const path of ['index.html', 'learn.html', 'facts.html', 'services.html', 'citywest-supports.html', 'quiz.html', 'contact.html', 'about.html', 'privacy.html', 'accessibility.html', '404.html', 'gallery.html', 'missing/does-not-exist.html']) {
     for (const scale of [100, 200]) {
       await open(path);
       const expectedFont = buttonReferences.get(scale)?.fontSize
@@ -108,7 +108,7 @@ try {
   // Exercise native Safari navigation and language-menu interaction, rather
   // than inferring Safari behavior from the Playwright WebKit profiles.
   await open();
-  for (const [nav, path] of [['learn', 'learn.html'], ['quiz', 'quiz.html'], ['services', 'index.html#local-services'], ['contact', 'contact.html#contact-details'], ['facts', 'facts.html'], ['about', 'about.html']]) {
+  for (const [nav, path] of [['learn', 'learn.html'], ['quiz', 'quiz.html'], ['services', 'services.html'], ['contact', 'contact.html#contact-details'], ['facts', 'facts.html'], ['about', 'about.html']]) {
     const previousDocument = await driver.findElement(By.css('html'));
     await click(`.nav-list a[data-nav="${nav}"]`);
     // Safari can expose the destination URL while the previous document's

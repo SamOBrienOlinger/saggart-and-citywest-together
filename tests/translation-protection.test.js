@@ -13,7 +13,7 @@ test('service acronyms and organisation names are kept as protected text parts',
 });
 
 test('visible static service terms use Google Translate protection', () => {
-  for (const file of ['citywest-supports.html', 'facts.html', 'index.html', 'learn.html', 'quiz.html']) {
+  for (const file of ['citywest-supports.html', 'facts.html', 'index.html', 'learn.html', 'quiz.html', 'services.html']) {
     const main = read(file).match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
     for (const term of protectedServiceTerms) {
       const occurrences = [...main.matchAll(new RegExp(`\\b${term}\\b`, 'gu'))];

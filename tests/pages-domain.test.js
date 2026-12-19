@@ -11,7 +11,7 @@ test('legacy Pages deployment retains the original base and translation URLs', a
 });
 
 test('custom Pages deployment sets 404 base and translation fallback without altering relative links', async () => {
-  for (const filename of ['404.html', 'facts.html', 'index.html']) {
+  for (const filename of ['404.html', 'facts.html', 'index.html', 'services.html']) {
     const html = await readFile(new URL('../' + filename, import.meta.url), 'utf8');
     const output = configurePageHtml(html, canonical.slice(0, -1));
     assert.ok(output.includes(encodeURIComponent(canonical) + filename), filename);

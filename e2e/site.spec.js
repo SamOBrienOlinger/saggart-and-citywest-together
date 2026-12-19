@@ -3,7 +3,7 @@ import { questions } from '../assets/data/questions.js';
 import { activateHistoryLink } from './history-link-actions.mjs';
 import { startWithPrivacyChoice } from './privacy-test-helpers.mjs';
 
-const pages = ['index.html', 'learn.html', 'facts.html', 'citywest-supports.html', 'quiz.html', 'contact.html', 'about.html', 'privacy.html', 'accessibility.html'];
+const pages = ['index.html', 'learn.html', 'facts.html', 'services.html', 'citywest-supports.html', 'quiz.html', 'contact.html', 'about.html', 'privacy.html', 'accessibility.html'];
 const answers = new Map(questions.map(q => [q.question, q.options[q.correctIndex]]));
 
 async function fitsViewport(page) {
@@ -71,7 +71,7 @@ test('button text stays legible and visits do not leave links tinted', async ({p
   await testInfo.attach('Button after returning', {body: after, contentType:'image/png'});
   expect(after.equals(before)).toBe(true);
 
-  for (const path of ['citywest-supports.html', 'quiz.html']) {
+  for (const path of ['services.html', 'citywest-supports.html', 'quiz.html']) {
     await page.goto('/' + path);
     const controls = page.locator('.service-button, button.button:visible');
     for (const control of await controls.all()) {
@@ -132,10 +132,12 @@ test('approved homepage order, service destinations and visual evidence', async 
   const sectionOrder = await page.locator('main > .community-section, main > #local-services, main > .quiz-strip')
     .evaluateAll(sections => sections.map(section => section.id || section.className));
   expect(sectionOrder).toEqual(['community-section', 'local-services', 'quiz-strip']);
+  await expect(page.locator('.home-shortcuts a[href="services.html"]')).toHaveCount(1);
+  await expect(page.locator('#local-services a[href="services.html"]')).toHaveCount(1);
   for (const [name, path, target] of [
     ['Health services', 'learn.html#health', '#health'],
-    ['English classes', 'citywest-supports.html#english-classes', '#english-classes'],
-    ['Work and training', 'citywest-supports.html#work-and-training', '#work-and-training'],
+    ['English classes', 'services.html#english-classes', '#english-classes'],
+    ['Work and training', 'services.html#work-and-training', '#work-and-training'],
   ]) {
     await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', path);
     await page.goto('/' + path);
