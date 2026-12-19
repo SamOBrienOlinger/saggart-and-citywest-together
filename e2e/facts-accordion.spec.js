@@ -64,6 +64,10 @@ test('all four Facts panels reflow at 200% in both reading directions', async ({
       await expectTextReflow(page, expect, id + ' at 200% in ' + direction);
     }
   }
+  await page.goto('/facts.html#resource-esri');
+  await expect(page.locator('#resource-esri')).toBeInViewport();
+  await page.locator('#migration .facts-back').press('Enter');
+  await expect(page.locator('#facts-topic-heading')).toBeInViewport();
 });
 
 test('print includes every Facts topic even when collapsed', async ({ page }) => {

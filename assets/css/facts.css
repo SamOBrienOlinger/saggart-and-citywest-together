@@ -77,6 +77,12 @@ body[data-page="facts"] { background: #fffdfa; }
 @media (min-width: 64rem) {
   .facts-tools, .facts-definitions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* The header scrolls away on these screens. Avoid two stacked header offsets
+   pushing a saved resource below a short viewport when text is enlarged. */
+@media (max-width: 22rem), (max-height: 32rem) {
+  html:has(body[data-page="facts"] .site-header.nav-ready) { scroll-padding-top: .75rem; }
+  .facts-topics [id] { scroll-margin-top: 0; }
+}
 @media print {
   .facts-hero { color: #173f40; background: white; }
   .facts-hero h1, .facts-hero .eyebrow, .facts-hero-line span { color: #173f40; }
