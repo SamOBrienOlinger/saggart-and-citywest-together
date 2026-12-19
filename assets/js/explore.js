@@ -57,7 +57,7 @@ if (topics.length && topics.every(({ panel }) => panel?.parentElement === accord
   accordion.setAttribute('aria-labelledby', directory.getAttribute('aria-labelledby'));
   directory.replaceWith(accordion);
 
-  function followLocation() {
+  function followLocation(initial = false) {
     const target = document.getElementById(location.hash.slice(1));
     const selected = topics.find(({ button, panel }) => button === target || panel.contains(target));
     const wasHidden = selected?.panel.hidden;
@@ -67,12 +67,19 @@ if (topics.length && topics.every(({ panel }) => panel?.parentElement === accord
     // The gallery handles its own slide selection and scroll for saved photo links.
     if (target === selected.panel || target === selected.button) {
       revealButton(selected.button, true);
-    } else if (wasHidden && target.id === 'history-stories') {
-      // Only a hidden target needs help. A later scroll could interrupt the next link.
-      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else if (target.id === 'history-stories') {
+      const showStories = () => {
+        if (location.hash === '#history-stories') {
+          target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      };
+      // On a fresh load the gallery above the stories still has six visible slides.
+      // Once it is set up, leave links in an open panel to the browser.
+      if (initial) document.addEventListener('DOMContentLoaded', showStories, { once: true });
+      else if (wasHidden) showStories();
     }
   }
 
-  followLocation();
-  window.addEventListener('hashchange', followLocation);
+  followLocation(true);
+  window.addEventListener('hashchange', () => followLocation());
 }
