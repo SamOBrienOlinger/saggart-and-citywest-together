@@ -32,10 +32,10 @@
 .service-group {
   --band: #def1eb;
   --accent: #006a62;
+  --gutter: clamp(1rem, 2.5vw, 1.75rem);
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding-inline: clamp(1rem, 2.5vw, 1.75rem);
   border: 1px solid #bed4ce;
   border-radius: 1.25rem;
   background: white;
@@ -49,8 +49,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: .85rem;
-  margin: 0 clamp(-1.75rem, -2.5vw, -1rem);
-  padding: 1.1rem clamp(1rem, 2.5vw, 1.75rem);
+  margin: 0;
+  padding: 1.1rem var(--gutter);
   font-size: clamp(1.4rem, 2.5vw, 1.8rem);
   line-height: 1.2;
   background: var(--band);
@@ -58,7 +58,7 @@
 }
 .service-group h2 svg { flex: none; color: var(--accent); }
 .service-group h2 span { flex: 1 1 8rem; min-width: 0; }
-.service-group ul { list-style: none; padding: 0; margin: 0; }
+.service-group ul { list-style: none; padding: 0 var(--gutter); margin: 0; }
 .service-group li { padding-block: 1rem; border-bottom: 1px solid #d5e0dc; }
 .service-group h3 { font: 700 1.1rem/1.4 Arial, sans-serif; margin-bottom: .35rem; }
 .service-group h3 a { text-decoration-thickness: .08em; }
@@ -73,7 +73,7 @@
 }
 .service-group p { color: #324e4f; margin: 0; }
 .service-group .service-phone { display: inline-flex; gap: .4rem; flex-wrap: wrap; margin-bottom: -.5rem; }
-.service-group .directory-return { align-self: flex-start; margin-block: auto .35rem; font-size: .9375rem; }
+.service-group .directory-return { align-self: flex-start; margin: auto var(--gutter) .35rem; font-size: .9375rem; }
 .directory-feedback { margin-block: 2rem 1rem; }
 .directory-feedback h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
 .directory-feedback p { margin: 0; }
