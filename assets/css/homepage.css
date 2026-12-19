@@ -86,42 +86,74 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
   color: var(--ink);
   font: 1rem/1.6 Arial, Helvetica, sans-serif;
 }
-.community-section { padding-block: 2.8rem; }
-.community-grid { display: grid; gap: 1.75rem; }
+.community-section { padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+.community-grid { display: grid; gap: 1.75rem; max-width: 42rem; }
 .community-grid > * { min-width: 0; }
 .eyebrow { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .075em; margin-bottom: 1rem; color: var(--teal); }
-.community-copy h2 { font-size: clamp(2.5rem, 8.8vw, 3.6rem); max-width: 22ch; margin-bottom: 1.2rem; }
-.community-feature { display: grid; gap: 1.25rem; }
-.community-story > p { font-size: 1.065rem; max-width: 48ch; }
-.community-story .story-link { margin-top: .6rem; }
+.community-copy, .community-story { text-align: center; }
+.community-copy h2 { font-size: clamp(2rem, 9.5vw, 3.5rem); max-width: 18ch; margin-inline: auto; text-wrap: balance; }
+/* Use the darker shades on paper, keeping the hero's original accents. */
+.community-copy .word-gold { color: #96620d; }
+.community-copy .word-coral { color: #b64c36; }
+.community-story { max-width: 26rem; justify-self: center; }
+.community-story h3 {
+  display: flex; align-items: center; gap: 1rem; margin: 0 0 .85rem;
+  font: 700 .8125rem/1.4 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #865810;
+}
+.community-story h3::before, .community-story h3::after { content: ""; flex: 1; border-top: 1px solid #e3c991; }
+.community-story > p { font-size: clamp(1.05rem, 1.5vw, 1.2rem); text-wrap: pretty; }
+.community-story .story-link { margin-top: 1rem; }
 .community-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 1.3rem; }
 .story-link, .quiz-link { display: inline-flex; align-items: center; gap: .8rem; min-height: 44px; font-weight: 700; text-decoration-thickness: 2px; }
-.story-link img, .quiz-link img { flex: none; }
+.story-link svg, .quiz-link svg { flex: none; }
+.quiz-link:dir(rtl) svg, .carousel-arrow:dir(rtl) img { transform: scaleX(-1); }
 .pill-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: min(11rem, 100%); max-width: 100%; border-radius: 999px; padding: .7rem 1.5rem; background: var(--teal); color: white; font-weight: 700; text-decoration: none; }@media (hover: hover) {
 .pill-button:hover { background: var(--ink); }}
-.community-carousel { min-width: 0; }
+.community-carousel { container-type: inline-size; }
 .carousel-viewport { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 1rem; background: #e9eeeb; }
 .carousel-viewport::-webkit-scrollbar { display: none; }
 .community-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 4 / 3; }
 .photo-open { display: block; width: 100%; height: 100%; background: transparent; border: 0; padding: 0; cursor: zoom-in; }
 .photo-open img { width: 100%; height: 100%; object-fit: contain; }
 .photo-open:focus-visible { outline-offset: -5px; outline-color: white; box-shadow: inset 0 0 0 8px var(--ink); }
-.carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .5rem; }
-.carousel-arrow { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid transparent; border-radius: 50%; background: #e0eeeb; }@media (hover: hover) {
-.carousel-arrow:hover { background: #c6dfda; }}
-.carousel-count { font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.carousel-thumbnails { display: flex; gap: .55rem; overflow-x: auto; overscroll-behavior-x: contain; padding: .3rem .2rem .65rem; scrollbar-width: thin; scrollbar-color: #7caaa7 transparent; }
-.carousel-thumb { flex: 0 0 calc((100% - 1.65rem) / 4.3); min-width: 54px; aspect-ratio: 1; padding: 3px; border: 2px solid transparent; border-radius: .6rem; background: #e9eeeb; }
+/* Keep the same touch targets at every width. Reflow the status above them at high zoom. */
+:root body .community-carousel .carousel-controls {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: .65rem; padding-block: .9rem .65rem;
+}
+:root body .community-carousel .carousel-count {
+  grid-column: 2; grid-row: 1; text-align: center;
+  font-size: .875rem; line-height: 1.4; font-weight: 700; font-variant-numeric: tabular-nums; color: #456569;
+}
+.carousel-caption { display: block; font-size: 1rem; color: var(--ink); text-wrap: balance; }
+.carousel-thumbnails { display: flex; gap: .5rem; overflow-x: auto; overscroll-behavior-x: contain; padding: .3rem .2rem .65rem; scrollbar-width: thin; scrollbar-color: #7caaa7 transparent; }
+.carousel-thumb { flex: 0 0 clamp(3.5rem, 17cqi, 4.75rem); min-width: 54px; aspect-ratio: 1; padding: 2px; border: 2px solid transparent; border-radius: .6rem; background: #e9eeeb; }
 .carousel-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: .3rem; }
 /* Preserve the full framing of the original slides 26–28 and the added photos. */
 .carousel-thumb:nth-child(n+27) img, .carousel-thumb--reel img { object-fit: contain; }
 .carousel-thumb[aria-current] { border-color: var(--teal); background: white; }
 .carousel-thumb:focus-visible { outline-offset: -3px; }
-/* A portrait video cover shares the existing slide size with a compact caption. */
-.community-reel { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr); align-items: center; background: var(--cream); }
+/* A 9:16 cover fills 42.1875% of a 4:3 frame at full height. */
+.community-reel { position: relative; display: grid; grid-template-columns: 42.1875% minmax(0, 1fr); align-items: center; background: #e4f2ee; }
 .reel-cover { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: var(--teal); }
-.reel-card-copy { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; min-width: 0; padding: clamp(.65rem, 2.5vw, 1.75rem); }
-.reel-card-copy h3 { margin: 0; font: 700 clamp(1.15rem, 3.2vw, 2.2rem)/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; }
+.reel-card-copy { display: flex; flex-direction: column; align-items: center; gap: clamp(.75rem, 3cqi, 1.5rem); min-width: 0; padding: clamp(.5rem, 3cqi, 1.5rem); text-align: center; }
+.reel-wave { width: clamp(3rem, 14cqi, 6.5rem); }
+.reel-card-copy h3 { margin: 0; font: 700 clamp(1.35rem, 6.75cqi, 3rem)/1.1 Georgia, 'Times New Roman', serif; text-wrap: balance; letter-spacing: -.035em; }
+/* The cover and title activate the same consent dialog as the button. */
+.reel-open::after { content: ""; position: absolute; inset: 0; }
+@container (min-width: 22rem) {
+  .reel-open::before { content: ""; border-block: .38em solid transparent; border-inline-start: .62em solid currentColor; }
+}
+@container (max-width: 19rem) {
+  :root body .community-carousel .carousel-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root body .community-carousel .carousel-count { grid-column: 1 / -1; }
+}
+@container (max-width: 17.5rem) {
+  .community-reel { grid-template-columns: minmax(0, 1fr); }
+  .reel-cover { height: 8rem; }
+  .reel-wave { display: none; }
+  .reel-card-copy { padding: .75rem; }
+}
 .reel-direct { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .9rem; font-weight: 700; }
 .carousel-thumb--reel { position: relative; }
 .reel-thumb-badge { position: absolute; inset: auto .3rem .3rem auto; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 2px solid white; border-radius: 50%; background: var(--ink); color: white; pointer-events: none; }
@@ -133,12 +165,12 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
 #reel-privacy { margin-bottom: 1rem; font-size: .95rem; }
 .reel-player { margin-block: 1rem; }
 .reel-player iframe { display: block; width: 100%; height: 700px; border: 0; border-radius: .5rem; background: white; }
-.quiz-strip { background: white; border-block: 1px solid #eeeee6; padding-block: 1.5rem; }
-.quiz-strip-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-.quiz-art { width: 4.5rem; flex: 0 0 4.5rem; }
-.quiz-copy { min-width: 0; flex: 1 1 12rem; }
-.quiz-copy h2 { font-size: clamp(1.3rem, 4vw, 2rem); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; margin-bottom: .5rem; }
-.quiz-link { font-size: 1rem; text-decoration-color: var(--gold); text-decoration-thickness: 3px; }
+.quiz-strip { background: var(--cream); border-top: 1px solid #efdfbf; padding-block: clamp(2rem, 4vw, 3.5rem); }
+.quiz-strip-inner { display: grid; justify-items: center; align-items: center; gap: 1.25rem; text-align: center; max-width: 70rem; }
+.quiz-art { width: clamp(7rem, 24vw, 11rem); border-radius: 50%; }
+.quiz-copy h2 { font-size: clamp(1.85rem, 3.45vw, 2.8rem); line-height: 1.1; margin-bottom: .65rem; text-wrap: balance; }
+.quiz-copy p { font-size: 1.0625rem; max-width: 46ch; text-wrap: pretty; }
+.quiz-link { width: min(100%, 20rem); }
 .local-services { background: #fff; padding-block: 2.5rem; }
 .services-layout { display: grid; gap: 1.5rem; }
 .services-layout h2 { font-size: clamp(2.35rem, 6vw, 3.5rem); margin-bottom: .7rem; }
@@ -169,10 +201,9 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
   .service-links li:nth-child(odd) { border-inline-end: 1px solid var(--line); }
   .service-links a { padding: 1.1rem; }
   .service-links .service-description { margin-inline: 1.1rem; }
-  .quiz-strip-inner { display: grid; grid-template-columns: 8rem minmax(0,1fr); gap: 2rem; max-width: 64rem; }
-  .quiz-art { width: 100%; }
-  .quiz-copy { border-inline-start: 1px solid var(--line); padding-inline-start: 2rem; }
-  .quiz-link { font-size: 1.15rem; }
+  .quiz-strip-inner { grid-template-columns: 24% minmax(0, 1fr); gap: 1.25rem 5%; text-align: start; justify-items: start; }
+  .quiz-art { grid-row: span 2; justify-self: center; }
+  .quiz-link { width: auto; }
 }
 @media (min-width: 56rem) {
   .home-hero { padding-block: 2.25rem; }
@@ -180,16 +211,17 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
   .home-hero-art { order: 0; border-radius: 1.4rem; }
   .home-hero h1 { font-size: clamp(4.6rem,6.8vw,6.4rem); }
   .home-hero-copy p { font-size: 1.25rem; }
-  .community-section { padding-block: 2.8rem; }
-  .community-grid { grid-template-columns: .57fr 1fr; gap: 2.4rem; align-items: start; }
-  .community-copy { padding-top: 1rem; }
-  .community-copy h2 { font-size: clamp(3rem,5.2vw,4.5rem); max-width: 12ch; }
-  .community-story > p { font-size: 1.25rem; }
-  .community-actions { flex-direction: column; }
+  .community-grid { max-width: var(--max); grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+  .community-copy { align-self: end; }
+  .community-copy h2 { font-size: clamp(2.6rem, 4.5vw, 4rem); }
+  .community-carousel { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .community-story { align-self: start; }
   .services-layout { grid-template-columns: .65fr 1fr; align-items: center; gap: 2rem; }
   .service-icon { width: 3.3rem; height: 3.3rem; }
   .service-links a { grid-template-columns: 3.3rem minmax(0,1fr); min-height: 104px; }
-  .quiz-strip { padding-block: 1.8rem; }
+  .quiz-strip-inner { grid-template-columns: 16% minmax(0, 1fr) minmax(0, max-content); column-gap: 4%; }
+  .quiz-art { grid-row: auto; }
+  .quiz-link { max-inline-size: 19rem; }
 }
 @media (min-width: 70.001rem) {
   .nav { flex-wrap: nowrap; min-height: 5.4rem; }
