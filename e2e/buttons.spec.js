@@ -115,7 +115,7 @@ test('buttons share hover, keyboard focus and pressed feedback without movement'
     ['about.html', '.nav-list a[data-nav=learn]'],
     ['index.html', '.site-footer li a'], ['index.html', '.footer-connect p a'],
     ['index.html', '.footer-note a'],
-    ['learn.html', '.explore-topic'], ['learn.html', '.gallery-control'],
+    ['learn.html', '.explore-topic'], ['learn.html#heritage', '.gallery-control'],
     ['quiz.html', '#start-quiz'], ['contact.html', 'a.button'],
     ['about.html', 'a.button'], ['facts.html', '.facts-jumps a'],
     ['facts.html', 'summary'], ['citywest-supports.html', '.service-button'],
