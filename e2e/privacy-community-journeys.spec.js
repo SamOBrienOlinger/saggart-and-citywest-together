@@ -65,6 +65,7 @@ test('mobile support and Facts journeys remain findable in responsive profiles',
 
     await page.goto('/facts.html');
     await expect(page.getByRole('heading', { name: 'Facts', exact: true })).toBeVisible();
-    await expect(page.locator('main a[href*="cso.ie"], main a[href*="data.cso.ie"]').first()).toBeVisible();
+    await page.locator('button.explore-topic[aria-controls="local-cso"]').click();
+    await expect(page.locator('#local-cso a[href*="cso.ie"]').first()).toBeVisible();
     await expectNoHorizontalOverflow(page);
 });
