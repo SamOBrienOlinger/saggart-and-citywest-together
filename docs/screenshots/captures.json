@@ -1,0 +1,86 @@
+{
+  "capturedAt": "2026-12-19T09:49:59.382Z",
+  "browser": "156.0.8078.79",
+  "records": [
+    {
+      "file": "home-desktop.png",
+      "requestedBase": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "url": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "Homepage: illustrated welcome and navigation"
+    },
+    {
+      "file": "home-mobile.png",
+      "requestedBase": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "url": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "subject": "Mobile homepage: responsive illustration and compact navigation"
+    },
+    {
+      "file": "explore-desktop.png",
+      "requestedBase": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "url": "https://saggart-citywest-together.socialfabricsoftware.com/learn.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "Explore: topic buttons and beginning of local learning cards"
+    },
+    {
+      "file": "history-viewer.png",
+      "requestedBase": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "url": "https://saggart-citywest-together.socialfabricsoftware.com/learn.html#heritage",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "History: full-photograph viewer opened from the mill photograph"
+    },
+    {
+      "file": "supports-desktop.png",
+      "requestedBase": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "url": "https://saggart-citywest-together.socialfabricsoftware.com/citywest-supports.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "Citywest IPAS supports: task links and service directory"
+    },
+    {
+      "file": "quiz-feedback.png",
+      "requestedBase": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "url": "https://saggart-citywest-together.socialfabricsoftware.com/quiz.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "Quiz: one answer selected, feedback, source link and next-question action"
+    },
+    {
+      "file": "facts-desktop.png",
+      "requestedBase": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "url": "https://saggart-citywest-together.socialfabricsoftware.com/facts.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "Facts: evidence-led resource cards and clear reading actions"
+    },
+    {
+      "file": "community-desktop.png",
+      "requestedBase": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "url": "https://saggart-citywest-together.socialfabricsoftware.com/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "subject": "Community: photograph carousel, thumbnails and Get involved action"
+    }
+  ]
+}

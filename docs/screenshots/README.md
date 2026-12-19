@@ -1,15 +1,28 @@
-# README screenshot captures
+# Live website images for the README
 
-Captured on **19 December 2026 (UTC)** from a local preview of [ca18737](https://github.com/SamOBrienOlinger/saggart-and-citywest-together/commit/ca187372238dd4e244eaf51503ecc09b250b381f). These are screenshots of that source revision, not a claim that the public deployment was checked on this date.
+Captured on **19 December 2026 (UTC)** directly from **https://saggart-citywest-together.socialfabricsoftware.com/**. The former GitHub Pages URL redirected to this custom domain during the initial capture run. The final set was refreshed directly at the custom domain. These images show the public deployment on the capture date; they are not screenshots of a local preview or a claim about a particular repository revision.
 
-| File | Viewport | Subject |
-| --- | --- | --- |
-| [home-desktop.png](home-desktop.png) | 1440 × 1000 | Homepage, top of page |
-| [home-mobile.png](home-mobile.png) | 390 × 844 | Homepage, top of page |
-| [supports-desktop.png](supports-desktop.png) | 1440 × 1000 | citywest-supports.html, the support directory introduction and first rows. |
+| Image | Live page | Viewport | Interface state |
+| --- | --- | --- | --- |
+| [home-desktop.png](home-desktop.png) | [/](https://saggart-citywest-together.socialfabricsoftware.com/) | 1440 × 1000 | Illustrated welcome and primary actions |
+| [home-mobile.png](home-mobile.png) | [/](https://saggart-citywest-together.socialfabricsoftware.com/) | 390 × 844 | Compact header and stacked main actions |
+| [explore-desktop.png](explore-desktop.png) | [learn.html](https://saggart-citywest-together.socialfabricsoftware.com/learn.html) | 1440 × 1000 | Topic navigation and learning cards |
+| [history-viewer.png](history-viewer.png) | [learn.html#heritage](https://saggart-citywest-together.socialfabricsoftware.com/learn.html#heritage) | 1440 × 1000 | Historic mill full-photograph viewer open |
+| [supports-desktop.png](supports-desktop.png) | [citywest-supports.html](https://saggart-citywest-together.socialfabricsoftware.com/citywest-supports.html) | 1440 × 1000 | Task buttons and beginning of the support directory |
+| [quiz-feedback.png](quiz-feedback.png) | [quiz.html](https://saggart-citywest-together.socialfabricsoftware.com/quiz.html) | 1440 × 1000 | First answer chosen; feedback, source and next action visible |
+| [facts-desktop.png](facts-desktop.png) | [facts.html](https://saggart-citywest-together.socialfabricsoftware.com/facts.html) | 1440 × 1000 | Migration resource cards and reading actions |
+| [community-desktop.png](community-desktop.png) | [/](https://saggart-citywest-together.socialfabricsoftware.com/) | 1440 × 1000 | Council-chamber photograph selected in the community carousel |
 
-Captured with Playwright and system Chromium, device scale factor 1, English and reduced motion. Fonts and page images were loaded before each capture. Images preserve the rendered viewport without cropping or illustration edits. No browser chrome is included.
+[Capture script](capture.mjs) · [Machine-readable capture record](captures.json)
 
-To refresh, serve the repository over HTTP using the root README instructions, open `http://127.0.0.1:4174/` with the viewports above, and wait for fonts, images and layout to settle before capturing. Choose **Reject optional** in the privacy banner before capture; the screenshots show the site with optional features disabled. Do not load the Instagram player.
+The script uses Playwright and system Chromium, device scale factor 1, English (Ireland) and reduced motion. It follows public redirects, waits for fonts and visible images, rejects optional features through the site's own controls, and captures the rendered viewport without editing the interface or image content. Browser chrome is not included. The quiz is a real randomized run, so refreshing may show a different question and feedback. The optional Instagram player is never loaded.
 
-Screenshot capture dates do not advance the separate source-review dates recorded in the learning content. Third-party media shown within the screenshots retains its existing credits and rights.
+To refresh in the Codex Cloud environment used for these captures:
+
+```bash
+node docs/screenshots/capture.mjs
+```
+
+The script imports the installed Playwright module from `/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs` and uses `/usr/bin/chromium`. On another computer, adjust these two paths to its Playwright installation and browser. Network access to the live site is required. Review every refreshed image before committing it and update capture dates to match the run.
+
+The root README also uses the site's existing community logo in `assets/images/pride-logo.jpg`. Screenshot dates do not advance the separate source-review dates in learning content. Photographs, illustrations, logos and third-party media visible within these images retain their existing credits and rights; reproducing the interface does not grant additional reuse rights.
