@@ -60,14 +60,16 @@ if (topics.length && topics.every(({ panel }) => panel?.parentElement === accord
   function followLocation() {
     const target = document.getElementById(location.hash.slice(1));
     const selected = topics.find(({ button, panel }) => button === target || panel.contains(target));
+    const wasHidden = selected?.panel.hidden;
     expand(selected?.panel);
     if (!selected) return;
 
     // The gallery handles its own slide selection and scroll for saved photo links.
     if (target === selected.panel || target === selected.button) {
       revealButton(selected.button, true);
-    } else if (target.id === 'history-stories') {
-      requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    } else if (wasHidden && target.id === 'history-stories') {
+      // Only a hidden target needs help. A later scroll could interrupt the next link.
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }
 
