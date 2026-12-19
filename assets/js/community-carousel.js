@@ -5,6 +5,7 @@ if (carousel) {
   const slides = [...carousel.querySelectorAll('.community-slide')];
   const thumbs = [...carousel.querySelectorAll('[data-slide]')];
   const thumbnailRail = carousel.querySelector('.carousel-thumbnails');
+  const header = document.querySelector('.site-header');
   const count = carousel.querySelector('[data-current]');
   const caption = carousel.querySelector('[data-slide-caption]');
   const total = carousel.querySelector('[data-total]');
@@ -52,7 +53,21 @@ if (carousel) {
   };
   carousel.querySelector('[data-previous]').addEventListener('click', () => goTo(current - 1));
   carousel.querySelector('[data-next]').addEventListener('click', () => goTo(current + 1));
-  thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => { goTo(index, false); thumb.focus({preventScroll: true}); }));
+  const focusSlide = index => {
+    const action = slides[index].querySelector('button:not([hidden]), a[href]');
+    (action || viewport).focus({preventScroll: true});
+  };
+  thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => {
+    goTo(index, false);
+    // At high zoom the thumbnail rail can be on screen with the whole photo above it.
+    const visibleTop = Math.max(0, header?.getBoundingClientRect().bottom || 0);
+    if (viewport.getBoundingClientRect().bottom <= visibleTop) {
+      viewport.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});
+      focusSlide(index);
+    } else {
+      thumb.focus({preventScroll: true});
+    }
+  }));
   carousel.addEventListener('keydown', event => {
     const rtl = getComputedStyle(viewport).direction === 'rtl';
     let next;
@@ -65,10 +80,7 @@ if (carousel) {
     const index = (next + slides.length) % slides.length;
     goTo(index, false);
     if (event.target.closest('.carousel-thumb')) thumbs[index].focus({preventScroll: true});
-    if (event.target.closest('.community-slide')) {
-      const action = slides[index].querySelector('button:not([hidden]), a[href]');
-      (action || viewport).focus({preventScroll: true});
-    }
+    if (event.target.closest('.community-slide')) focusSlide(index);
   });
   viewport.addEventListener('scroll', () => {
     cancelAnimationFrame(scrollFrame);

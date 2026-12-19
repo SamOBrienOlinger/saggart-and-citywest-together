@@ -86,6 +86,7 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
   color: var(--ink);
   font: 1rem/1.6 Arial, Helvetica, sans-serif;
 }
+.community-section, .quiz-strip { container-type: inline-size; }
 .community-section { padding-block: clamp(2.25rem, 5vw, 4.5rem); }
 .community-grid { display: grid; gap: 1.75rem; max-width: 42rem; }
 .community-grid > * { min-width: 0; }
@@ -106,7 +107,7 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
 .community-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 1.3rem; }
 .story-link, .quiz-link { display: inline-flex; align-items: center; gap: .8rem; min-height: 44px; font-weight: 700; text-decoration-thickness: 2px; }
 .story-link svg, .quiz-link svg { flex: none; }
-.quiz-link:dir(rtl) svg, .carousel-arrow:dir(rtl) img { transform: scaleX(-1); }
+.quiz-link:dir(rtl) svg, :root body .carousel-arrow:dir(rtl) img { transform: scaleX(-1); }
 .pill-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: min(11rem, 100%); max-width: 100%; border-radius: 999px; padding: .7rem 1.5rem; background: var(--teal); color: white; font-weight: 700; text-decoration: none; }@media (hover: hover) {
 .pill-button:hover { background: var(--ink); }}
 .community-carousel { container-type: inline-size; }
@@ -144,7 +145,11 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
 @container (min-width: 22rem) {
   .reel-open::before { content: ""; border-block: .38em solid transparent; border-inline-start: .62em solid currentColor; }
 }
-@container (max-width: 19rem) {
+/* Allow two lines of caption so changing photos keeps the next tap target steady. */
+@container (max-width: 33rem) {
+  .carousel-count { min-block-size: 4.25rem; align-content: center; }
+}
+@container (max-width: 21.75rem) {
   :root body .community-carousel .carousel-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   :root body .community-carousel .carousel-count { grid-column: 1 / -1; }
 }
@@ -169,7 +174,7 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
 .quiz-strip-inner { display: grid; justify-items: center; align-items: center; gap: 1.25rem; text-align: center; max-width: 70rem; }
 .quiz-art { width: clamp(7rem, 24vw, 11rem); border-radius: 50%; }
 .quiz-copy h2 { font-size: clamp(1.85rem, 3.45vw, 2.8rem); line-height: 1.1; margin-bottom: .65rem; text-wrap: balance; }
-.quiz-copy p { font-size: 1.0625rem; max-width: 46ch; text-wrap: pretty; }
+.quiz-copy p { font-size: 1.0625rem; max-width: 46ch; text-wrap: balance; }
 .quiz-link { width: min(100%, 20rem); }
 .local-services { background: #fff; padding-block: 2.5rem; }
 .services-layout { display: grid; gap: 1.5rem; }
@@ -201,6 +206,8 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
   .service-links li:nth-child(odd) { border-inline-end: 1px solid var(--line); }
   .service-links a { padding: 1.1rem; }
   .service-links .service-description { margin-inline: 1.1rem; }
+}
+@container (min-width: 36rem) {
   .quiz-strip-inner { grid-template-columns: 24% minmax(0, 1fr); gap: 1.25rem 5%; text-align: start; justify-items: start; }
   .quiz-art { grid-row: span 2; justify-self: center; }
   .quiz-link { width: auto; }
@@ -211,14 +218,16 @@ html:not([lang="en"]) .service-term { display: inline-block; margin-inline: .2em
   .home-hero-art { order: 0; border-radius: 1.4rem; }
   .home-hero h1 { font-size: clamp(4.6rem,6.8vw,6.4rem); }
   .home-hero-copy p { font-size: 1.25rem; }
+  .services-layout { grid-template-columns: .65fr 1fr; align-items: center; gap: 2rem; }
+  .service-icon { width: 3.3rem; height: 3.3rem; }
+  .service-links a { grid-template-columns: 3.3rem minmax(0,1fr); min-height: 104px; }
+}
+@container (min-width: 56rem) {
   .community-grid { max-width: var(--max); grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
   .community-copy { align-self: end; }
   .community-copy h2 { font-size: clamp(2.6rem, 4.5vw, 4rem); }
   .community-carousel { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   .community-story { align-self: start; }
-  .services-layout { grid-template-columns: .65fr 1fr; align-items: center; gap: 2rem; }
-  .service-icon { width: 3.3rem; height: 3.3rem; }
-  .service-links a { grid-template-columns: 3.3rem minmax(0,1fr); min-height: 104px; }
   .quiz-strip-inner { grid-template-columns: 16% minmax(0, 1fr) minmax(0, max-content); column-gap: 4%; }
   .quiz-art { grid-row: auto; }
   .quiz-link { max-inline-size: 19rem; }
