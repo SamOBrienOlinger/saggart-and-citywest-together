@@ -7,8 +7,9 @@ import { chromium } from 'playwright';
 import { buildTranslationUrl, translationLanguages } from '../assets/js/translation.js';
 import { protectedServiceTerms } from '../assets/js/protected-terms.js';
 import { questions } from '../assets/data/questions.js';
+import { configurePageHtml } from './configure-pages-domain.mjs';
 
-const base = 'https://samobrienolinger.github.io/saggart-and-citywest-together/';
+const base = 'https://saggart-citywest-together.socialfabricsoftware.com/';
 const output = 'translation-review-results';
 const paths = ['citywest-supports.html', 'facts.html', 'quiz.html'];
 const report = { collectedAt: new Date().toISOString(), sourceCommit: process.env.GITHUB_SHA || null,
@@ -17,6 +18,15 @@ const report = { collectedAt: new Date().toISOString(), sourceCommit: process.en
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 let page;
+
+// Both protected IPAS references on Facts are inside the local data topic.
+// Check the same visible sample on the English and translated pages, including
+// the plain-link fallback when the provider does not run the accordion script.
+async function showLocalData(frame) {
+  const topic = frame.locator('button[aria-controls="local-cso"][aria-expanded="false"]');
+  if (await topic.count()) await topic.press('Enter');
+  await frame.locator('#local-cso').waitFor({ state: 'visible', timeout: 10000 });
+}
 
 async function snapshot(frame) {
   return frame.locator('main').evaluate(el => ({
@@ -78,7 +88,9 @@ try {
   });
   for (const path of paths) {
     const sha256 = value => createHash('sha256').update(value).digest('hex');
-    const sourceSha256 = sha256(await readFile(path));
+    // Compare the exact HTML that Pages publishes, including the canonical
+    // and translation fallback URLs added by the deployment step.
+    const sourceSha256 = sha256(configurePageHtml(await readFile(path, 'utf8'), base, path));
     let response;
     let liveSha256;
     // A push can start before GitHub Pages finishes publishing that commit.
@@ -92,6 +104,7 @@ try {
     }
     await page.locator('main h1').waitFor();
     assert.equal(liveSha256, sourceSha256, `Live source differs from the reviewed checkout: ${path}`);
+    if (path === 'facts.html') await showLocalData(page.mainFrame());
     report.originals.push({ path, url: page.url(), liveSha256, sourceSha256, ...await snapshot(page.mainFrame()) });
   }
   for (const language of translationLanguages) {
@@ -129,6 +142,7 @@ try {
           const h1 = document.querySelector('main h1');
           return h1 && h1.innerText.trim() !== heading.trim();
         }, source.heading, { timeout: 10000 }).catch(() => {});
+        if (path === 'facts.html') await showLocalData(frame);
         await scrollForTranslation(frame, source);
         entry.desktop = await snapshot(frame);
         const expectedProtectedTerms = protectedServiceTerms.filter(term => source.visibleText.includes(term));

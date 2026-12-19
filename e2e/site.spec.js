@@ -86,11 +86,11 @@ test('button text stays legible and visits do not leave links tinted', async ({p
 });
 
 test('links visibly respond while hovered or held, then return to normal', async ({page, hasTouch}) => {
-  await page.goto('/facts.html');
-  // Include selected navigation, section cards, external resources and footer text links.
+  await page.goto('/facts.html#migration');
+  // Include selected navigation, section return links, external resources and footer text links.
   // Image-only logos have circular feedback covered in logo-feedback.spec.js.
   await openMenuIfNeeded(page);
-  for (const selector of ['[data-nav="facts"]', '.facts-jumps a', '.facts-resource a', 'footer li a']) {
+  for (const selector of ['[data-nav="facts"]', '#migration .facts-resource a', '#migration .facts-back', 'footer li a']) {
     const link = page.locator(selector).first();
     await link.scrollIntoViewIfNeeded();
     await page.mouse.move(0, 0);
@@ -383,16 +383,17 @@ test('Facts is discoverable and its local-data directory works', async ({ page, 
   await expect(page.locator('#migration .facts-resource')).toHaveCount(10);
   await expect(page.locator('#information .facts-resource')).toHaveCount(3);
   await expect(page.locator('#digital-literacy .facts-resource')).toHaveCount(3);
-  const localJump = page.locator('.facts-jumps a[href="#local-cso"]');
-  await localJump.focus();
-  await expect(localJump).toHaveCSS('background-color', 'rgb(255, 240, 213)');
-  await localJump.click();
-  await expect(page.locator('#cso-title')).toBeInViewport();
+  const localTopic = page.locator('button.explore-topic[aria-controls="local-cso"]');
+  await page.keyboard.press('Tab');
+  await localTopic.focus();
+  await expect(localTopic).toHaveCSS('background-color', 'rgb(255, 240, 213)');
+  await localTopic.press('Enter');
+  await expect(localTopic).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#local-cso')).toBeInViewport();
   await expect(page.locator('.facts-publications:not(.facts-additional-publications) li')).toHaveCount(10);
   const earlier = page.locator('summary', { hasText: 'Earlier census data' });
-  // Seeing the CSO heading does not mean its smooth anchor scroll has ended.
-  // Centre the actual control before one native click/tap, rather than letting
-  // WebKit focus-scroll it away between Playwright's pointer down and up.
+  // Centre the disclosure before one native click/tap, so WebKit does not
+  // focus-scroll it away between Playwright's pointer down and up.
   await earlier.evaluate(summary => summary.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
   await activate(earlier, hasTouch);
   await expect(earlier.locator('..')).toHaveAttribute('open', '');
@@ -419,7 +420,8 @@ test('language choices cover every page and follow the current section', async (
     await fitsViewport(page);
   }
   await page.goto('/facts.html');
-  await page.locator('.facts-jumps a[href="#local-cso"]').click();
+  await activate(page.locator('button.explore-topic[aria-controls="local-cso"]'), hasTouch);
+  await expect(page).toHaveURL(/facts\.html#local-cso$/);
   await openMenuIfNeeded(page);
   await activate(page.getByRole('button', {name:'Languages', exact:true}), hasTouch);
   expect(new URL(await page.locator('.translation-link').first().getAttribute('href')).searchParams.get('u')).toMatch(/facts\.html#local-cso$/);

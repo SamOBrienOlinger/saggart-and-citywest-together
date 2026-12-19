@@ -1,4 +1,4 @@
-// The static directory and readable sections still work if scripting is unavailable.
+// Explore and Facts start as usable links and readable sections without scripts.
 const directory = document.querySelector('.explore-topic-nav');
 const accordion = document.getElementById('learning-content');
 const topics = [...directory.querySelectorAll('a[href^="#"]')].map(link => ({
@@ -67,6 +67,9 @@ if (topics.length && topics.every(({ panel }) => panel?.parentElement === accord
     // The gallery handles its own slide selection and scroll for saved photo links.
     if (target === selected.panel || target === selected.button) {
       revealButton(selected.button, true);
+    } else if (selected.panel.classList.contains('facts-section')) {
+      // The browser cannot jump to a resource until its parent topic is open.
+      if (initial || wasHidden) target.scrollIntoView({ block: 'start', behavior: 'instant' });
     } else if (target.id === 'history-stories') {
       const showStories = () => {
         if (location.hash === '#history-stories') {

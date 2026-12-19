@@ -6,10 +6,23 @@ body[data-page="facts"] { background: #fffdfa; }
 .facts-hero-line { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.16; font-weight: 750; letter-spacing: -.035em; }
 .facts-hero-line span { color: #ffad9f; }
 .facts-hero .lede { max-width: 44rem; margin-top: 1.4rem; }
-.facts-jumps { display: grid; gap: .65rem; padding-block: 1.5rem; }
-.facts-jumps a { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem .5rem; padding: 1rem; border: 1px solid #bdd8d6; border-radius: .7rem; color: #173f40; background: white; text-decoration: none; font-weight: 750; line-height: 1.4; min-height: 5rem; }@media (hover: hover) {
-.facts-jumps a:hover { background: #e6f2ef; border-color: #17676a; }}
-.facts-jumps small { grid-column: 1; font-weight: 450; font-size: .85rem; color: #526f70; }
+.facts-topics .explore-directory { padding-top: clamp(1.5rem, 3vw, 3rem); margin-bottom: 0; }
+.facts-topics .topic-accordion .facts-section.container,
+.facts-topics .topic-accordion .facts-band > .container { width: 100%; }
+:root body[data-page="facts"] .topic-accordion .facts-section {
+  min-width: 0;
+  padding-block: .75rem 1.25rem;
+  border: 0;
+  background: transparent;
+}
+.topic-accordion .facts-section-heading { margin-bottom: 1rem; }
+.topic-accordion .facts-section-heading .eyebrow { margin-bottom: .4rem; }
+.facts-topics:has(.topic-accordion) + .facts-correction {
+  max-width: 62rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid #bdd8d6;
+  padding-top: 1.5rem;
+}
 .facts-section { padding-block: clamp(2.75rem, 6vw, 5rem); scroll-margin-top: 6.5rem; }
 .facts-section-heading { max-width: 48rem; margin-bottom: 1.75rem; }
 .facts-section-heading h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
@@ -58,12 +71,17 @@ body[data-page="facts"] { background: #fffdfa; }
 .facts-correction h2 { font-size: 1.6rem; }
 .facts-correction p { max-width: 54rem; }
 @media (min-width: 44rem) {
-  .facts-jumps, .facts-resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts-resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts-resource { padding: 1.65rem; }
 }
 @media (min-width: 64rem) {
-  .facts-jumps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .facts-tools, .facts-definitions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* The header scrolls away on these screens. Avoid two stacked header offsets
+   pushing a saved resource below a short viewport when text is enlarged. */
+@media (max-width: 22rem), (max-height: 32rem) {
+  html:has(body[data-page="facts"] .site-header.nav-ready) { scroll-padding-top: .75rem; }
+  .facts-topics [id] { scroll-margin-top: 0; }
 }
 @media print {
   .facts-hero { color: #173f40; background: white; }

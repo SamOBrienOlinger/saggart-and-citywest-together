@@ -118,7 +118,7 @@ body[data-page="learn"] .learning-section:target .learning-section-header { bord
   gap: .75rem;
 }
 .topic-accordion .topic-heading { margin: 0; min-width: 0; font: inherit; letter-spacing: normal; }
-:root body[data-page="learn"] .topic-accordion button.explore-topic[aria-controls] {
+:root body .explore-directory .topic-accordion button.explore-topic[aria-controls] {
   display: grid;
   width: 100%;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -151,7 +151,7 @@ body[data-page="learn"] .learning-section:target .learning-section-header { bord
   .topic-accordion .learning-section-header:not(:has(p)) { display: none; }
 }
 @container (max-width: 16rem) {
-  :root body[data-page="learn"] .topic-accordion button.explore-topic[aria-controls] {
+  :root body .explore-directory .topic-accordion button.explore-topic[aria-controls] {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: .5rem;
@@ -160,10 +160,10 @@ body[data-page="learn"] .learning-section:target .learning-section-header { bord
 }
 @media (prefers-reduced-motion: no-preference) {
   .topic-accordion .explore-topic::after { transition: transform 200ms ease; }
-  .topic-accordion .learning-section:not([hidden]) { animation: topic-open 200ms ease-out; }
+  .topic-accordion > section:not([hidden]) { animation: topic-open 200ms ease-out; }
 }
 @keyframes topic-open { from { opacity: 0; } to { opacity: 1; } }
 @media print {
   .explore-directory > h2, .explore-directory > nav, .topic-heading, .back-top { display: none; }
-  :root body .topic-accordion, .topic-accordion .learning-section[hidden] { display: block !important; }
+  :root body .topic-accordion, .topic-accordion > section[hidden] { display: block !important; }
 }

@@ -117,8 +117,8 @@ test('buttons share hover, keyboard focus and pressed feedback without movement'
     ['index.html', '.footer-note a'],
     ['learn.html', '.explore-topic'], ['learn.html#heritage', '.gallery-control'],
     ['quiz.html', '#start-quiz'], ['contact.html', 'a.button'],
-    ['about.html', 'a.button'], ['facts.html', '.facts-jumps a'],
-    ['facts.html', 'summary'], ['citywest-supports.html', '.service-button'],
+    ['about.html', 'a.button'], ['facts.html', 'button.explore-topic'],
+    ['facts.html#migration', '#migration summary'], ['citywest-supports.html', '.service-button'],
   ]) {
     await open(page, path);
     if (selector.startsWith('.nav-list')) {
