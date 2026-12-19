@@ -5,18 +5,29 @@ if (carousel) {
   const slides = [...carousel.querySelectorAll('.community-slide')];
   const thumbs = [...carousel.querySelectorAll('[data-slide]')];
   const thumbnailRail = carousel.querySelector('.carousel-thumbnails');
+  const header = document.querySelector('.site-header');
   const count = carousel.querySelector('[data-current]');
+  const caption = carousel.querySelector('[data-slide-caption]');
   const total = carousel.querySelector('[data-total]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dialog = document.querySelector('.image-dialog');
-  let current = 0;
+  let current = -1;
   let scrollFrame;
   let opener;
 
   if (total) total.textContent = String(slides.length);
 
+  const revealThumbnail = () => {
+    const railBox = thumbnailRail.getBoundingClientRect();
+    const thumbBox = thumbs[current].getBoundingClientRect();
+    const delta = Math.min(0, thumbBox.left - railBox.left) + Math.max(0, thumbBox.right - railBox.right);
+    if (delta) thumbnailRail.scrollBy({left: delta, behavior: motion.matches ? 'auto' : 'smooth'});
+  };
   const update = index => {
-    current = Math.max(0, Math.min(slides.length - 1, index));
+    const next = Math.max(0, Math.min(slides.length - 1, index));
+    if (next === current) return;
+    current = next;
+    caption.textContent = slides[current].dataset.shortCaption || slides[current].dataset.caption;
     count.textContent = String(current + 1);
     slides.forEach((slide, i) => {
       slide.setAttribute('aria-hidden', String(i !== current));
@@ -30,21 +41,33 @@ if (carousel) {
       else thumb.removeAttribute('aria-current');
       thumb.tabIndex = i === current ? 0 : -1;
     });
-    const railBox = thumbnailRail.getBoundingClientRect();
-    const thumbBox = thumbs[current].getBoundingClientRect();
-    if (thumbBox.left < railBox.left || thumbBox.right > railBox.right) {
-      thumbnailRail.scrollBy({left: thumbBox.left - railBox.left, behavior: motion.matches ? 'auto' : 'smooth'});
-    }
+    revealThumbnail();
   };
   const goTo = (index, smooth = true) => {
     const next = (index + slides.length) % slides.length;
     const direction = getComputedStyle(viewport).direction === 'rtl' ? -1 : 1;
-    viewport.scrollTo({left: next * viewport.clientWidth * direction, behavior: smooth && !motion.matches ? 'smooth' : 'auto'});
-    if (!smooth || motion.matches) update(next);
+    // Wrapping shouldn't flick past every item or announce every intermediate slide.
+    const animate = smooth && !motion.matches && Math.abs(next - current) === 1;
+    viewport.scrollTo({left: next * viewport.clientWidth * direction, behavior: animate ? 'smooth' : 'auto'});
+    if (!animate) update(next);
   };
   carousel.querySelector('[data-previous]').addEventListener('click', () => goTo(current - 1));
   carousel.querySelector('[data-next]').addEventListener('click', () => goTo(current + 1));
-  thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => { goTo(index, false); thumb.focus({preventScroll: true}); }));
+  const focusSlide = index => {
+    const action = slides[index].querySelector('button:not([hidden]), a[href]');
+    (action || viewport).focus({preventScroll: true});
+  };
+  thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => {
+    goTo(index, false);
+    // At high zoom the thumbnail rail can be on screen with the whole photo above it.
+    const visibleTop = Math.max(0, header?.getBoundingClientRect().bottom || 0);
+    if (viewport.getBoundingClientRect().bottom <= visibleTop) {
+      viewport.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});
+      focusSlide(index);
+    } else {
+      thumb.focus({preventScroll: true});
+    }
+  }));
   carousel.addEventListener('keydown', event => {
     const rtl = getComputedStyle(viewport).direction === 'rtl';
     let next;
@@ -57,6 +80,7 @@ if (carousel) {
     const index = (next + slides.length) % slides.length;
     goTo(index, false);
     if (event.target.closest('.carousel-thumb')) thumbs[index].focus({preventScroll: true});
+    if (event.target.closest('.community-slide')) focusSlide(index);
   });
   viewport.addEventListener('scroll', () => {
     cancelAnimationFrame(scrollFrame);
@@ -67,6 +91,7 @@ if (carousel) {
     if (viewport.clientWidth !== lastWidth) {
       lastWidth = viewport.clientWidth;
       goTo(current, false);
+      revealThumbnail();
     }
   }).observe(viewport);
 
