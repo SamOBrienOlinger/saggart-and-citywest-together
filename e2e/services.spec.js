@@ -52,7 +52,7 @@ test('homepage routes and the specialist guide preserve direct links', async ({ 
 });
 
 test.describe('services without JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
+  test.use({ javaScriptEnabled: false, storageState: { cookies: [], origins: [] } });
   test('all providers and the native topic shortcuts are usable', async ({page}) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/services.html');
