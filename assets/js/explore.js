@@ -67,6 +67,10 @@ if (topics.length && topics.every(({ panel }) => panel?.parentElement === accord
     // The gallery handles its own slide selection and scroll for saved photo links.
     if (target === selected.panel || target === selected.button) {
       revealButton(selected.button, true);
+    } else if (target.matches('.learning-card > [tabindex="-1"]')) {
+      // Focus the linked heading after expansion so Tab leads to its source.
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
     } else if (selected.panel.classList.contains('facts-section')) {
       // The browser cannot jump to a resource until its parent topic is open.
       if (initial || wasHidden) target.scrollIntoView({ block: 'start', behavior: 'instant' });
