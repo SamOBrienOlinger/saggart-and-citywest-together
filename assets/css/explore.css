@@ -110,6 +110,10 @@ body[data-page="learn"] .learning-section:target .learning-section-header { bord
   max-inline-size: 100%;
 }
 
+/* The page already reserves space for the sticky header via scroll-padding. */
+.learning-card > [id][tabindex="-1"] { scroll-margin-top: .75rem; }
+.learning-card:has(> :target) { border-color: var(--blue-dark); }
+
 /* Each topic expands in reading order. Keep the link grid as the no-script fallback. */
 .explore-directory:has(.topic-accordion) { max-width: 62rem; margin: 0 auto; }
 :root body .explore-topic-nav.topic-accordion {

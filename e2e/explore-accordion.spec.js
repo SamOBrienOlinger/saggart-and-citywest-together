@@ -58,6 +58,23 @@ test('topic links, keyboard controls and browser history keep the correct panel 
   await expect(page.locator('#history-stories')).toBeInViewport();
 });
 
+test('the INAR link opens Community at the guidance and restores it on Back', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/learn.html#responding-to-racism');
+  const heading = page.getByRole('heading', { name: 'Responding to racism', exact: true });
+  const guide = page.getByRole('link', { name: /Responding to Racism Guide/ });
+  await expectOpen(page, 'community');
+  await expect(heading).toBeInViewport();
+  await expect(heading).toBeFocused();
+  await expect(guide).toHaveAttribute('href', 'https://inar.ie/reporting-racism-in-ireland/');
+  await trigger(page, 'resources').press('Enter');
+  await expectOpen(page, 'resources');
+  await page.goBack();
+  await expectOpen(page, 'community');
+  await expect(heading).toBeInViewport();
+  await expect(heading).toBeFocused();
+});
+
 test('all topic panels reflow with enlarged text in both directions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/learn.html');
