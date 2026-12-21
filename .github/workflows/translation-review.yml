@@ -1,23 +1,14 @@
-name: Collect live machine-translation review evidence
+name: Review remaining translation samples with pauses
 on:
   push:
-    branches: [main]
-    paths:
-      - 'assets/js/protected-terms.js'
-      - 'assets/js/quiz.js'
-      - 'citywest-supports.html'
-      - 'facts.html'
-      - 'quiz.html'
-      - 'scripts/collect-live-translation-review.mjs'
-      - '.github/workflows/translation-review.yml'
-  workflow_dispatch:
+    branches: ['test/translation-samples-20261221']
 permissions:
   contents: read
 jobs:
   collect:
     name: Capture actual translated output for language review
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,6 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Allow the provider to cool down before this one-off sample
+        run: sleep 120
       - name: Collect live output without translation stubs or provider retries
         run: node scripts/collect-live-translation-review.mjs
       - name: Preserve output and explicit unavailable results

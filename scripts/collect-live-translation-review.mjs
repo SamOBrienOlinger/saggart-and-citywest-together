@@ -13,7 +13,7 @@ const base = 'https://saggart-citywest-together.socialfabricsoftware.com/';
 const output = 'translation-review-results';
 const paths = ['citywest-supports.html', 'facts.html', 'quiz.html'];
 const report = { collectedAt: new Date().toISOString(), sourceCommit: process.env.GITHUB_SHA || null,
-  scope: 'Live Supports, Facts and quiz samples in all 11 offered languages; no native-speaker certification.',
+  scope: 'Follow-up for the Spanish quiz and five unsampled languages only. No native-speaker certification.',
   originals: [], languages: [], providerStopped: null };
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
@@ -107,14 +107,21 @@ try {
     if (path === 'facts.html') await showLocalData(page.mainFrame());
     report.originals.push({ path, url: page.url(), liveSha256, sourceSha256, ...await snapshot(page.mainFrame()) });
   }
-  for (const language of translationLanguages) {
+  // One-off review of the gaps in the previous captures. Leave all sampled pages alone.
+  const remaining = new Set(['es', 'pl', 'ro', 'pt', 'zh-CN', 'uk']);
+  let firstSample = true;
+  for (const language of translationLanguages.filter(({ code }) => remaining.has(code))) {
+    const samplePaths = language.code === 'es' ? ['quiz.html'] : paths;
     const result = { code: language.code, language: language.label, pages: [] };
     report.languages.push(result);
     if (report.providerStopped) {
       result.status = 'not-attempted-provider-rate-limit';
       continue;
     }
-    for (const path of paths) {
+    for (const path of samplePaths) {
+      // Only a single pass, with a pause between pages and the original stop on 429.
+      if (!firstSample) await page.waitForTimeout(25000);
+      firstSample = false;
       const source = report.originals.find(item => item.path === path);
       const entry = { path, sourceUrl: base + path, handoffUrl: buildTranslationUrl(language.code, base + path) };
       result.pages.push(entry);
@@ -203,7 +210,7 @@ try {
         await writeFile(`${output}/review.json`, JSON.stringify(report, null, 2));
       }
     }
-    result.status = result.pages.every(item => item.status === 'captured-awaiting-language-review') && result.pages.length === paths.length
+    result.status = result.pages.every(item => item.status === 'captured-awaiting-language-review') && result.pages.length === samplePaths.length
       ? 'captured-awaiting-language-review' : 'incomplete';
   }
 } catch (error) {
