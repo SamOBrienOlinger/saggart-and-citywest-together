@@ -35,6 +35,13 @@ export const historyPhotos = [
       "label": "Explore the 1816 mill map and excerpts from Kit Brady’s interview",
       "url": "https://www.askaboutireland.ie/reading-room/history-heritage/built-heritage-1700-today/the-mills-of-south-dublin/saggart-swift-brook-mill/"
     },
+    "additionalResources": [
+      {
+        "description": "Paper made at Swiftbrook was used for Louis le Brocquy’s 1969 Táin portfolio.",
+        "label": "See Cúchulainn mounting into his chariot at The Model, Sligo",
+        "url": "https://www.themodel.ie/?artwork=the-tain-cuchulainn-mounting-into-his-chariot-by-louis-le-brocquy-1916-2012"
+      }
+    ],
     "credit": "Photo: Thomas H. Mason, Mason Photographic Collection, c. 1890–1910; National Library of Ireland reference M12/3. No known copyright restrictions.",
     "src": "assets/images/historic-saggart-mill-1024.webp",
     "srcset": null,
