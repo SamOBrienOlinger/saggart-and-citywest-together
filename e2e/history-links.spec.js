@@ -3,10 +3,24 @@ import { activateHistoryLink } from './history-link-actions.mjs';
 
 const millLink = page => page.getByRole('link', { name: 'See the mill photograph', exact: true });
 
+async function expectMillSources(page) {
+  const caption = page.locator('#photo-mill .gallery-caption');
+  const history = caption.getByRole('link', { name: /Explore the 1816 mill map and excerpts from Kit Brady’s interview/ });
+  await expect(history).toBeVisible();
+  await expect(history).toHaveAttribute('href', 'https://www.askaboutireland.ie/reading-room/history-heritage/built-heritage-1700-today/the-mills-of-south-dublin/saggart-swift-brook-mill/');
+  const artwork = caption.getByRole('link', { name: /See Cúchulainn mounting into his chariot at The Model, Sligo/ });
+  await expect(artwork).toBeVisible();
+  await expect(artwork).toHaveAttribute('href', 'https://www.themodel.ie/?artwork=the-tain-cuchulainn-mounting-into-his-chariot-by-louis-le-brocquy-1916-2012');
+  await expect(artwork).toHaveAttribute('target', '_blank');
+  await expect(artwork).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(caption.getByText('Photo: Thomas H. Mason', { exact: false })).toBeVisible();
+}
+
 async function expectMill(page) {
   await expect(page).toHaveURL(/learn\.html#photo-mill$/);
   await expect(page.locator('.photo-gallery.is-ready')).toBeVisible();
   await expect(page.locator('#photo-mill')).toBeVisible();
+  await expectMillSources(page);
   await expect(page.locator('.gallery-slide:not([hidden])')).toHaveCount(1);
   await expect(page.locator('[data-gallery-count]')).toHaveText('3 / 6');
   await expect(page.locator('.gallery-thumbnail').nth(2)).toHaveAttribute('aria-pressed', 'true');
@@ -76,6 +90,7 @@ test.describe('progressive enhancement', () => {
     await expect(page).toHaveURL(/#photo-mill$/);
     await expect(page.locator('#photo-mill')).toBeInViewport();
     await expect(page.locator('.gallery-slide:visible')).toHaveCount(6);
+    await expectMillSources(page);
     await page.goBack();
     await expect(page).toHaveURL(/#history-stories$/);
     await page.goForward();
